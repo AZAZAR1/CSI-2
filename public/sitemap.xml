@@ -1,118 +1,237 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml"
->
-  <!-- HOME -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.cigarsommelierinstitute.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/"/>
   </url>
   <url>
     <loc>https://www.cigarsommelierinstitute.com/fr</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/"/>
   </url>
-
-  <!-- COURSES: LEVEL I-IV -->
-  <url>
-    <loc>https://www.cigarsommelierinstitute.com/courses</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/courses" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/courses" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/courses" />
-  </url>
-  <url>
-    <loc>https://www.cigarsommelierinstitute.com/fr/courses</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/courses" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/courses" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/courses" />
-  </url>
-
-  <!-- PEAK-FLAVOR SYSTEM -->
-  <url>
-    <loc>https://www.cigarsommelierinstitute.com/peak-flavor-system</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/peak-flavor-system" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/peak-flavor-system" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/peak-flavor-system" />
-  </url>
-  <url>
-    <loc>https://www.cigarsommelierinstitute.com/fr/peak-flavor-system</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/peak-flavor-system" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/peak-flavor-system" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/peak-flavor-system" />
-  </url>
-
-  <!-- ABOUT -->
   <url>
     <loc>https://www.cigarsommelierinstitute.com/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/about" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/about" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/about"/>
   </url>
   <url>
     <loc>https://www.cigarsommelierinstitute.com/fr/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/about" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/about" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/about"/>
   </url>
-
-  <!-- PARTNERS -->
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/system</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/system"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/system"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/system"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/system</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/system"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/system"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/system"/>
+  </url>
   <url>
     <loc>https://www.cigarsommelierinstitute.com/partners</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/partners" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/partners" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/partners" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/partners"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/partners"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/partners"/>
   </url>
   <url>
     <loc>https://www.cigarsommelierinstitute.com/fr/partners</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/partners" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/partners" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/partners" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/partners"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/partners"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/partners"/>
   </url>
-
-  <!-- CONTACT -->
-  <url>
-    <loc>https://www.cigarsommelierinstitute.com/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/contact" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/contact" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/contact" />
-  </url>
-  <url>
-    <loc>https://www.cigarsommelierinstitute.com/fr/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/contact" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/contact" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/contact" />
-  </url>
-
-  <!-- PRIVACY -->
-  <url>
-    <loc>https://www.cigarsommelierinstitute.com/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/privacy" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/privacy" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/privacy" />
-  </url>
-  <url>
-    <loc>https://www.cigarsommelierinstitute.com/fr/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/privacy" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/privacy" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/privacy" />
-  </url>
-
-  <!-- TERMS -->
   <url>
     <loc>https://www.cigarsommelierinstitute.com/terms</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/terms" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/terms" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/terms" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/terms"/>
   </url>
   <url>
     <loc>https://www.cigarsommelierinstitute.com/fr/terms</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/terms" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/terms" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/terms" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/terms"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/testimonials</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/testimonials"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/testimonials</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/testimonials"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/ideal-cigar-humidity</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/ideal-cigar-humidity"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/ideal-cigar-humidity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/ideal-cigar-humidity"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/ideal-cigar-humidity</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/ideal-cigar-humidity"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/ideal-cigar-humidity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/ideal-cigar-humidity"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/gallery</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/gallery"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/gallery"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/gallery</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/gallery"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/gallery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/gallery"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/learning-pathways</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/learning-pathways"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/learning-pathways"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/learning-pathways"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/learning-pathways</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/learning-pathways"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/learning-pathways"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/learning-pathways"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/courses</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/courses"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/courses"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/courses"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/courses</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/courses"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/courses"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/courses"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/cpfs-implementation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/cpfs-implementation"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/cpfs-implementation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/cpfs-implementation"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/cpfs-implementation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/cpfs-implementation"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/cpfs-implementation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/cpfs-implementation"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/event-africa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/event-africa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/event-africa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/event-africa"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/event-africa</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/event-africa"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/event-africa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/event-africa"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/contact"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/contact"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/predictorpro-access</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/predictorpro-access"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/predictorpro-access"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/predictorpro-access"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/predictorpro-access</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/predictorpro-access"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/predictorpro-access"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/predictorpro-access"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/courses/level-i</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/courses/level-i"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/courses/level-i"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/courses/level-i"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/courses/level-i</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/courses/level-i"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/courses/level-i"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/courses/level-i"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/courses/level-ii</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/courses/level-ii"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/courses/level-ii"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/courses/level-ii"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/courses/level-ii</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/courses/level-ii"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/courses/level-ii"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/courses/level-ii"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/courses/level-iii</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/courses/level-iii"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/courses/level-iii"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/courses/level-iii"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/courses/level-iii</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/courses/level-iii"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/courses/level-iii"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/courses/level-iii"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/courses/level-iv</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/courses/level-iv"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/courses/level-iv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/courses/level-iv"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/courses/level-iv</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.cigarsommelierinstitute.com/courses/level-iv"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.cigarsommelierinstitute.com/fr/courses/level-iv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cigarsommelierinstitute.com/courses/level-iv"/>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/holiday-gift</loc>
+  </url>
+  <url>
+    <loc>https://www.cigarsommelierinstitute.com/fr/hotelleriesuisse</loc>
   </url>
 </urlset>
-
