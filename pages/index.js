@@ -276,7 +276,7 @@ function ChristmasBanner({ lang }) {
     <div className="homeEventBanner">
       <div className="container homeEventBannerInner">
         <Link
-          href="/contact?inquiry=christmas-level-i"
+          href="/holiday-gift"
           locale={lang}
           className="homeEventBannerLink"
           aria-label={c.eventBanner}
