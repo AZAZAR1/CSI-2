@@ -10,7 +10,7 @@ export default function Privacy() {
     en: {
       title: "Privacy Policy",
       body:
-        "International Cigar Sommelier Institute (ICSI) collects personal information submitted via email or contact communications solely for the purpose of responding to inquiries, reviewing applications, and managing candidate or partner correspondence. We do not sell or distribute personal data. You may request data deletion or clarification by contacting CSI directly.",
+        "International Cigar Sommelier Institute (ICSI) collects personal information submitted via email or contact communications solely for the purpose of responding to inquiries, reviewing applications, and managing candidate or partner correspondence. We do not sell or distribute personal data. You may request data deletion or clarification by contacting ICSI directly.",
       seoTitle:
         "Privacy Policy | International Cigar Sommelier Institute",
       seoDescription:
@@ -19,7 +19,7 @@ export default function Privacy() {
     fr: {
       title: "Politique de confidentialité",
       body:
-        "L’International Cigar Sommelier Institute (ICSI) collecte les informations personnelles transmises par email ou via communications uniquement afin de répondre aux demandes, examiner les candidatures et gérer la correspondance avec candidats ou partenaires. Nous ne vendons ni ne distribuons les données personnelles. Vous pouvez demander la suppression ou des précisions en contactant CSI.",
+        "L’International Cigar Sommelier Institute (ICSI) collecte les informations personnelles transmises par email ou via communications uniquement afin de répondre aux demandes, examiner les candidatures et gérer la correspondance avec candidats ou partenaires. Nous ne vendons ni ne distribuons les données personnelles. Vous pouvez demander la suppression ou des précisions en contactant ICSI.",
       seoTitle:
         "Politique de confidentialité | International Cigar Sommelier Institute",
       seoDescription:
