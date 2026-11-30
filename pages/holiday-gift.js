@@ -29,7 +29,7 @@ export default function HolidayGiftPage() {
 <div style={{flex: "1 1 480px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px"}}>
 <div style={{fontSize: "12px", letterSpacing: "0.22em", color: "#A8322B", fontWeight: "600"}}>THE ICSI GIFT · LEVEL I</div>
 <h1 className="serif" style={{margin: "0", fontSize: "54px", lineHeight: "1.08", fontWeight: "600", color: "#1A1A1A"}}>A gift for the season. <em style={{fontWeight: "500"}}>Knowledge for a lifetime.</em></h1>
-<p style={{margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#4A4A4A"}}>Give the first step of the ICSI educational pathway: Level I – Foundation & Humidor Support, presented with a personalised ICSI Gift Certificate.</p>
+<p style={{margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#4A4A4A"}}>This holiday season, celebrate the world of fine cigars with a gift of lasting distinction. Level I, Foundation & Humidor Support opens the door to the ICSI educational pathway, where scientific knowledge meets the art of cigar appreciation. Personalised in the name of your choice, the ICSI Gift Certificate is an elegant gesture for someone special or a refined indulgence for yourself.</p>
 <div style={{display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "14px", padding: "18px 0", borderTop: "1px solid #E0D7C8", borderBottom: "1px solid #E0D7C8"}}>
 <span className="serif" style={{fontSize: "44px", fontWeight: "600", color: "#601818"}}>149 CHF</span>
 <span style={{fontSize: "16px", color: "#6B6B6B"}}>instead of <s>199 CHF</s></span>
@@ -52,22 +52,22 @@ export default function HolidayGiftPage() {
 </div>
 <div style={{flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "18px"}}>
 <h2 className="serif" style={{margin: "0", fontSize: "36px", lineHeight: "1.15", fontWeight: "600"}}>Level I – Foundation & Humidor Support</h2>
-<p style={{margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#4A4A4A"}}>Level I introduces the core principles needed to understand cigars with greater confidence and consistency, in an instructor-led live session of three hours.</p>
+<p style={{margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#4A4A4A"}}>An invitation to discover the finer nuances of the cigar world. Through a three-hour, instructor-led live session, Level I cultivates the knowledge, confidence and discernment that elevate cigar appreciation.</p>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", marginTop: "8px"}}>
 <div style={{border: "1px solid #E6DFD3", borderRadius: "6px", padding: "22px", background: "#FBF8F3"}}>
-<div className="serif" style={{fontSize: "19px", fontWeight: "600", marginBottom: "8px"}}>How a blend evolves</div>
-<div style={{fontSize: "14px", lineHeight: "1.6", color: "#4A4A4A"}}>What happens to a cigar blend within the humidor, and why.</div>
+<div className="serif" style={{fontSize: "19px", fontWeight: "600", marginBottom: "8px"}}>The elegance of evolution</div>
+<div style={{fontSize: "14px", lineHeight: "1.6", color: "#4A4A4A"}}>Explore the subtle transformation of a cigar blend in the humidor and the principles that govern its evolution.</div>
 </div>
 <div style={{border: "1px solid #E6DFD3", borderRadius: "6px", padding: "22px", background: "#FBF8F3"}}>
-<div className="serif" style={{fontSize: "19px", fontWeight: "600", marginBottom: "8px"}}>The right conditions</div>
-<div style={{fontSize: "14px", lineHeight: "1.6", color: "#4A4A4A"}}>How to establish the ideal humidor conditions for each blend.</div>
+<div className="serif" style={{fontSize: "19px", fontWeight: "600", marginBottom: "8px"}}>The precision of preservation</div>
+<div style={{fontSize: "14px", lineHeight: "1.6", color: "#4A4A4A"}}>Understand how carefully tailored humidor conditions preserve the individual character and integrity of each blend.</div>
 </div>
 <div style={{border: "1px solid #E6DFD3", borderRadius: "6px", padding: "22px", background: "#FBF8F3"}}>
-<div className="serif" style={{fontSize: "19px", fontWeight: "600", marginBottom: "8px"}}>The moment it is ready</div>
-<div style={{fontSize: "14px", lineHeight: "1.6", color: "#4A4A4A"}}>How to recognise when a cigar is ready to be enjoyed.</div>
+<div className="serif" style={{fontSize: "19px", fontWeight: "600", marginBottom: "8px"}}>The art of anticipation</div>
+<div style={{fontSize: "14px", lineHeight: "1.6", color: "#4A4A4A"}}>Acquire the discernment to recognise the precise moment when a cigar is ready to be savoured.</div>
 </div>
 </div>
-<p style={{margin: "6px 0 0", fontSize: "14px", color: "#4A4A4A"}}><strong style={{color: "#1A1A1A"}}>Progression outcome:</strong> establish the language, habits and core knowledge required for further study.</p>
+<p style={{margin: "6px 0 0", fontSize: "14px", color: "#4A4A4A"}}><strong style={{color: "#1A1A1A"}}>The beginning of a distinguished journey:</strong> acquire the vocabulary, practices and essential knowledge that underpin further study.</p>
 </div>
 </div>
 </section>
@@ -77,9 +77,9 @@ export default function HolidayGiftPage() {
 <div style={{fontSize: "11px", letterSpacing: "0.2em", color: "#A8322B", fontWeight: "600", marginTop: "8px"}}>THE CERTIFICATE</div>
 </div>
 <div style={{flex: "1 1 340px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px"}}>
-<h2 className="serif" style={{margin: "0", fontSize: "36px", lineHeight: "1.15", fontWeight: "600"}}>Presented in the institute's own design.</h2>
-<p style={{margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#4A4A4A"}}>Each gift is issued as a personalised ICSI Gift Certificate, bearing the recipient's name and the institute's seal.</p>
-<p style={{margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#4A4A4A"}}>To activate it, the recipient writes to <a href="mailto:Admin@cigarsommelierinstitute.com">Admin@cigarsommelierinstitute.com</a> and books a place.</p>
+<h2 className="serif" style={{margin: "0", fontSize: "36px", lineHeight: "1.15", fontWeight: "600"}}>An expression of the Institute’s signature elegance.</h2>
+<p style={{margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#4A4A4A"}}>Each gift takes the form of an exquisitely designed, personalised ICSI Gift Certificate, bearing the recipient’s name and the Institute’s official seal.</p>
+<p style={{margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#4A4A4A"}}>To enjoy their Gift Certificate, the recipient is invited to contact <a href="mailto:Admin@cigarsommelierinstitute.com">Admin@cigarsommelierinstitute.com</a> to arrange their live Level I session.</p>
 </div>
 <div style={{flex: "1 1 420px", minWidth: "0", maxWidth: "520px"}}>
 <object data="/img/ICSI%20certificate%20Level%201.pdf#toolbar=0&navpanes=0" type="application/pdf" aria-label="Preview of the ICSI Level I Gift Certificate" style={{width: "100%", height: "390px", display: "block", border: "1px solid #E6DFD3", borderRadius: "4px", background: "#FFFFFF"}}>
@@ -95,22 +95,22 @@ export default function HolidayGiftPage() {
 <div style={{fontSize: "11px", letterSpacing: "0.2em", color: "#A8322B", fontWeight: "600", marginTop: "8px"}}>HOW IT WORKS</div>
 </div>
 <div style={{flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px"}}>
-<h2 className="serif" style={{margin: "0", fontSize: "36px", lineHeight: "1.15", fontWeight: "600"}}>From enquiry to first session, in three steps.</h2>
+<h2 className="serif" style={{margin: "0", fontSize: "36px", lineHeight: "1.15", fontWeight: "600"}}>From your initial enquiry to the first ICSI session, in three simple steps.</h2>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "28px"}}>
 <div style={{borderTop: "2px solid #601818", paddingTop: "16px"}}>
 <div style={{fontSize: "12px", letterSpacing: "0.18em", color: "#A8322B", fontWeight: "600"}}>STEP I</div>
-<div className="serif" style={{fontSize: "20px", fontWeight: "600", margin: "8px 0"}}>Send your enquiry</div>
-<div style={{fontSize: "14px", lineHeight: "1.65", color: "#4A4A4A"}}>Complete the ICSI contact form with your details and the recipient's name. The Holiday Season Offer is already selected.</div>
+<div className="serif" style={{fontSize: "20px", fontWeight: "600", margin: "8px 0"}}>Personalise your gift</div>
+<div style={{fontSize: "14px", lineHeight: "1.65", color: "#4A4A4A"}}>Complete the ICSI contact form with your details, and add the name of your recipient in the 'MESSAGE' field. The Holiday Season Offer has been preselected for your convenience.</div>
 </div>
 <div style={{borderTop: "2px solid #601818", paddingTop: "16px"}}>
 <div style={{fontSize: "12px", letterSpacing: "0.18em", color: "#A8322B", fontWeight: "600"}}>STEP II</div>
-<div className="serif" style={{fontSize: "20px", fontWeight: "600", margin: "8px 0"}}>Receive the certificate</div>
-<div style={{fontSize: "14px", lineHeight: "1.65", color: "#4A4A4A"}}>ICSI confirms the details, sends the payment link and issues the personalised certificate following payment.</div>
+<div className="serif" style={{fontSize: "20px", fontWeight: "600", margin: "8px 0"}}>Receive your Gift Certificate</div>
+<div style={{fontSize: "14px", lineHeight: "1.65", color: "#4A4A4A"}}>ICSI confirms your details and provides a secure payment link. Upon payment, your personalised ICSI Gift Certificate is issued, ready to be gifted.</div>
 </div>
 <div style={{borderTop: "2px solid #601818", paddingTop: "16px"}}>
 <div style={{fontSize: "12px", letterSpacing: "0.18em", color: "#A8322B", fontWeight: "600"}}>STEP III</div>
-<div className="serif" style={{fontSize: "20px", fontWeight: "600", margin: "8px 0"}}>The recipient books a place</div>
-<div style={{fontSize: "14px", lineHeight: "1.65", color: "#4A4A4A"}}>With the certificate in hand, the recipient contacts ICSI to activate it and choose a session.</div>
+<div className="serif" style={{fontSize: "20px", fontWeight: "600", margin: "8px 0"}}>Begin the ICSI journey</div>
+<div style={{fontSize: "14px", lineHeight: "1.65", color: "#4A4A4A"}}>The recipient is invited to contact ICSI to activate their Gift Certificate and arrange their preferred Level I session.</div>
 </div>
 </div>
 </div>
@@ -123,16 +123,16 @@ export default function HolidayGiftPage() {
 </div>
 <div style={{flex: "999 1 560px", minWidth: "0", display: "flex", flexWrap: "wrap", gap: "40px"}}>
 <div style={{flex: "1 1 320px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px"}}>
-<h2 className="serif" style={{margin: "0", fontSize: "34px", lineHeight: "1.18", fontWeight: "600"}}>For the discerning collector in your life, or as a gift to yourself.</h2>
-<p style={{margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#4A4A4A"}}>Level I is designed for cigar enthusiasts, aspiring professionals and new entrants. It opens the ICSI pathway of four levels, from foundation to professional mastery.</p>
+<h2 className="serif" style={{margin: "0", fontSize: "34px", lineHeight: "1.18", fontWeight: "600"}}>For those who appreciate the finer things in life, a thoughtful gesture to someone special or a celebration of one’s own passion for fine cigars.</h2>
+<p style={{margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#4A4A4A"}}>Conceived for cigar enthusiasts, aspiring professionals and those discovering the world of fine cigars, Level I opens the door to the four-level ICSI educational pathway , a journey from foundational knowledge to professional mastery.</p>
 </div>
 <div style={{flex: "1 1 300px", minWidth: "0", background: "#FFFFFF", border: "1px solid #E6DFD3", borderRadius: "6px", padding: "26px"}}>
 <div style={{fontSize: "11px", letterSpacing: "0.2em", color: "#A8322B", fontWeight: "600", marginBottom: "12px"}}>OFFER CONDITIONS</div>
 <ul style={{margin: "0", paddingLeft: "18px", fontSize: "14px", lineHeight: "1.9", color: "#333"}}>
 <li>Level I only, at 149 CHF instead of 199 CHF</li>
-<li>For gifts arranged until 31 December 2026</li>
+<li>This seasonal privilege is available until 31 December 2026.</li>
 
-<li>Levels II, III and IV are not part of this offer</li>
+<li>Reserved exclusively for Level I, the offer does not extend to Levels II, III or IV.</li>
 </ul>
 </div>
 </div>
@@ -140,12 +140,12 @@ export default function HolidayGiftPage() {
 <section id="arrange" style={{background: "#601818", color: "#FFFFFF"}}>
 <div style={{maxWidth: "1180px", margin: "0 auto", padding: "84px 32px", display: "flex", flexWrap: "wrap", gap: "56px"}}>
 <div style={{flex: "1 1 340px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px"}}>
-<div style={{fontSize: "12px", letterSpacing: "0.22em", color: "#E9C9A0", fontWeight: "600"}}>ARRANGE THE GIFT</div>
-<h2 className="serif" style={{margin: "0", fontSize: "40px", lineHeight: "1.12", fontWeight: "600", color: "#FFFFFF"}}>Give the gift of Level I.</h2>
-<p style={{margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#F1E4E4"}}>Share your details and the recipient's name. ICSI will reply personally to confirm the gift.</p>
-<p style={{margin: "0", fontSize: "14px", color: "#E9C9A0"}}>149 CHF instead of 199 CHF · Valid until 31 December 2026</p>
+<div style={{fontSize: "12px", letterSpacing: "0.22em", color: "#E9C9A0", fontWeight: "600"}}>PERSONALISE YOUR GIFT</div>
+<h2 className="serif" style={{margin: "0", fontSize: "40px", lineHeight: "1.12", fontWeight: "600", color: "#FFFFFF"}}>Offer the gift of knowledge and discovery with ICSI Level I.</h2>
+<p style={{margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#F1E4E4"}}>Share your details and the name of your chosen recipient. ICSI will be in touch personally to confirm your gift.</p>
+<p style={{margin: "0", fontSize: "14px", color: "#E9C9A0"}}>A seasonal privilege of CHF 149 instead of CHF 199 · Available until 31 December 2026.</p>
 </div>
-<div style={{flex: "1 1 440px", minWidth: "0", background: "#FFFFFF", color: "#1A1A1A", borderRadius: "6px", padding: "34px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "18px"}}><h3 style={{fontFamily: "'Playfair Display',Georgia,serif", fontSize: "30px", fontWeight: "500", margin: "0"}}>Request your personalised certificate</h3><p style={{fontSize: "15px", lineHeight: "1.7", margin: "0", color: "#514A47"}}>Use our contact form to provide your details and the name to appear on the certificate. Select “Holiday Season Offer - ICSI Level I (149 CHF)” as your enquiry type.</p><a href="/contact?inquiry=christmas-level-i" style={{display: "inline-block", background: "#601818", color: "#FFFFFF", textDecoration: "none", padding: "17px 22px", borderRadius: "4px", textAlign: "center", fontSize: "13px", letterSpacing: "0.1em", fontWeight: "600"}}>REQUEST MY GIFT CERTIFICATE  →</a></div>
+<div style={{flex: "1 1 440px", minWidth: "0", background: "#FFFFFF", color: "#1A1A1A", borderRadius: "6px", padding: "34px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "18px"}}><h3 style={{fontFamily: "'Playfair Display',Georgia,serif", fontSize: "30px", fontWeight: "500", margin: "0"}}>Request your personalised certificate</h3><p style={{fontSize: "15px", lineHeight: "1.7", margin: "0", color: "#514A47"}}>Complete the contact form with your details and chosen recipient’s name.</p><a href="/contact?inquiry=christmas-level-i" style={{display: "inline-block", background: "#601818", color: "#FFFFFF", textDecoration: "none", padding: "17px 22px", borderRadius: "4px", textAlign: "center", fontSize: "13px", letterSpacing: "0.1em", fontWeight: "600"}}>REQUEST MY GIFT CERTIFICATE  →</a></div>
 </div>
 </section>
       </main>
