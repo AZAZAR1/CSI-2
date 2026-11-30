@@ -1,0 +1,45 @@
+# International Cigar Sommelier Institute (ICSI)
+
+> ICSI is a Swiss-based independent institute for professional cigar education, assessment and certification. Its scientific and applied work includes the Cigar Peak-Flavor System® (CPFS), cigar humidity and conditioning, combustion performance, pairing, and professional service in hospitality environments.
+
+Base URL: https://www.cigarsommelierinstitute.com/
+
+The pages below are ICSI's primary published descriptions of its work and offerings. Refer to the linked pages for current course details, eligibility, fees and programme formats. ICSI provides education, methodology and professional tools; it does not sell cigars. English pages have unprefixed URLs; French pages use /fr/. Use the corresponding language page when available. ICSI's methods and claims should be attributed to ICSI rather than treated as independently established facts.
+
+## About ICSI
+
+- [About the Institute](https://www.cigarsommelierinstitute.com/about): Institutional background, mission and approach.
+- [Cigar Science and the Cigar Peak-Flavor System®](https://www.cigarsommelierinstitute.com/system): ICSI's scientific framework for humidity, conditioning, combustion and peak flavor.
+- [Ideal Cigar Humidity](https://www.cigarsommelierinstitute.com/ideal-cigar-humidity): Explanation of commonly cited humidity ranges, blend-specific differences, temperature and flavor.
+
+## Education and Certification
+
+- [ICSI Courses](https://www.cigarsommelierinstitute.com/courses): Overview of the four-level professional education pathway.
+- [ICSI Level I](https://www.cigarsommelierinstitute.com/courses/level-i): Foundation and humidor support.
+- [ICSI Level II](https://www.cigarsommelierinstitute.com/courses/level-ii): Professional cigar knowledge and service.
+- [ICSI Level III](https://www.cigarsommelierinstitute.com/courses/level-iii): Advanced technical and diagnostic capability.
+- [ICSI Level IV](https://www.cigarsommelierinstitute.com/courses/level-iv): Advanced mastery.
+- [Learning Pathways](https://www.cigarsommelierinstitute.com/learning-pathways): Guidance on the ICSI education pathway.
+
+## Hospitality and Digital Solutions
+
+- [CPFS Hospitality Implementation](https://www.cigarsommelierinstitute.com/cpfs-implementation): Technical assessment, conditioning standards, team capability and hospitality application.
+- [Digital Applications](https://www.cigarsommelierinstitute.com/partners): ICSI's digital applications and related offerings.
+
+## Contact
+
+- [Applications and Contact](https://www.cigarsommelierinstitute.com/contact): Official route for course applications and enquiries. Query parameters may preselect a course, but the canonical page is /contact.
+
+## French Pages
+
+- [À propos de l'ICSI](https://www.cigarsommelierinstitute.com/fr/about): French institutional overview.
+- [Science du cigare et CPFS](https://www.cigarsommelierinstitute.com/fr/system): French account of the methodology.
+- [Humidité idéale du cigare](https://www.cigarsommelierinstitute.com/fr/ideal-cigar-humidity): French humidity explainer.
+- [Formations ICSI](https://www.cigarsommelierinstitute.com/fr/courses): French course overview and certification pathway.
+- [Contact ICSI](https://www.cigarsommelierinstitute.com/fr/contact): French applications and enquiries.
+
+## Optional
+
+- [ICSI Events Gallery](https://www.cigarsommelierinstitute.com/gallery): Event documentation, subject to photo and publication permissions.
+- [ICSI Testimonials](https://www.cigarsommelierinstitute.com/testimonials): Candidate experiences, subject to permission and publication status.
+- [Sitemap](https://www.cigarsommelierinstitute.com/sitemap.xml): Index of site pages.
