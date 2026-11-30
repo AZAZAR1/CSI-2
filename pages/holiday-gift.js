@@ -36,7 +36,7 @@ export default function HolidayGiftPage() {
 <span style={{fontSize: "14px", color: "#4A4A4A", flexBasis: "100%"}}>Exclusively for Level I · Valid until 31 December 2026</span>
 </div>
 <div style={{display: "flex", flexWrap: "wrap", gap: "22px", alignItems: "center"}}>
-<a href="#arrange" style={{background: "#601818", color: "#FFFFFF", textDecoration: "none", padding: "16px 26px", borderRadius: "4px", fontSize: "13px", letterSpacing: "0.14em", fontWeight: "600"}}>ARRANGE THE GIFT →</a>
+<a href="#arrange" style={{background: "#601818", color: "#FFFFFF", textDecoration: "none", padding: "16px 26px", borderRadius: "4px", fontSize: "13px", letterSpacing: "0.14em", fontWeight: "600"}}>PERSONALISE YOUR GIFT →</a>
 <a href="/courses" style={{color: "#1A1A1A", textDecoration: "none", fontSize: "12px", letterSpacing: "0.16em", fontWeight: "600", borderBottom: "1px solid #601818", paddingBottom: "4px"}}>DISCOVER LEVEL I →</a>
 </div>
 </div>
