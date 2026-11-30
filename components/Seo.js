@@ -45,12 +45,8 @@ export default function Seo({
     locale === defaultLocale ? "" : `/${locale}`;
 
   function buildUrl(prefix, pagePath) {
-    const combined =
-      pagePath === "/"
-        ? `${prefix}/`
-        : `${prefix}${pagePath}`;
-
-    return `${BASE_URL}${combined}`;
+    const localizedPath = prefix && pagePath === "/" ? prefix : `${prefix}${pagePath}`;
+    return `${BASE_URL}${localizedPath}`;
   }
 
   // Canonical URL for the current page.
