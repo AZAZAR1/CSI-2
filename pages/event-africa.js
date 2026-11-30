@@ -1,13 +1,79 @@
 import Link from "next/link";
 import Layout from "../components/Layout";
+import { useRouter } from "next/router";
 import Seo from "../components/Seo";
 
+
+// Single-page translations, following the pattern used in pages/courses.js.
+const pageCopy = {
+  en: {
+    seoTitle: "ICSI at Cigar Culture Summit Africa 2026 | Johannesburg",
+    seoDescription: "Discover ICSI at Cigar Culture Summit Africa 2026 in Johannesburg, exploring cigar preservation, professional education and scientific innovation.",
+    kicker: "Cigar Culture Summit Africa 2026 · Johannesburg",
+    heroLine1: "Meet ICSI in", heroLine2: "Johannesburg",
+    date: "Emperor Casino · 23–25 October 2026",
+    intro: "Meet the International Cigar Sommelier Institute at the first Cigar Culture Summit Africa and discover how ICSI brings together professional education, applied science and digital intelligence for the modern cigar hospitality environment.",
+    certificationCta: "EXPLORE CERTIFICATIONS",
+    sessionCta: "See the ICSI session",
+    sessionKicker: "Live Session · Stream B, Connoisseur's Deep Dive",
+    sessionTitle1: "Storage, Collection &", sessionTitle2: "Investment",
+    sessionSubtitle: "How to Care for Your Cigars",
+    sessionDetails: "Workshop Room 1 · 13:45 · Saturday 24 October",
+    sessionText: "Join Anthony Azar, Founder of ICSI, for a working session on what keeps a collection in condition over time, and how the Cigar Peak-Flavor System® turns storage decisions into something you can repeat.",
+    sessionItems: ["Humidity, temperature and storage conditions", "Humidor selection and maintenance", "Open to every level of experience"],
+    sessionNote: "Measured storage. Consistent condition.",
+    flyerLabel: "ICSI at Cigar Culture Summit Africa 2026",
+    flyerAlt: "ICSI Storage, Collection and Investment session at Cigar Culture Summit Africa 2026",
+    summitAlt: "Cigar Culture Summit Africa 2026 powered by InterTabac",
+    educationKicker: "Professional Education",
+    educationTitle: "Interested in professional certification?",
+    educationBody: "Explore ICSI's structured four-level education pathway for cigar professionals and serious enthusiasts.",
+    educationCta: "Explore ICSI Education",
+    hospitalityKicker: "Hospitality Solutions",
+    hospitalityTitle: "Operate a lounge or hospitality venue?",
+    hospitalityBody: "Discover how ICSI implements CPFS through technical assessment, team training, storage and serving standards, and PredictorPro.",
+    hospitalityCta: "Explore CPFS",
+  },
+  fr: {
+    seoTitle: "ICSI au Cigar Culture Summit Africa 2026 | Johannesburg",
+    seoDescription: "Découvrez ICSI au Cigar Culture Summit Africa 2026 à Johannesburg : conservation des cigares, formation professionnelle et innovation scientifique.",
+    kicker: "Cigar Culture Summit Africa 2026 · Johannesburg",
+    heroLine1: "Rencontrez ICSI à", heroLine2: "Johannesburg",
+    date: "Emperor Casino · 23–25 octobre 2026",
+    intro: "Rencontrez l'International Cigar Sommelier Institute lors de la première édition du Cigar Culture Summit Africa et découvrez comment ICSI associe formation professionnelle, science appliquée et intelligence numérique au service de l'hospitalité dédiée au cigare.",
+    certificationCta: "DÉCOUVRIR LES CERTIFICATIONS",
+    sessionCta: "Découvrir la session ICSI",
+    sessionKicker: "Session en direct · Parcours B, Connoisseur's Deep Dive",
+    sessionTitle1: "Conservation, collection &", sessionTitle2: "investissement",
+    sessionSubtitle: "Comment prendre soin de vos cigares",
+    sessionDetails: "Salle d'atelier 1 · 13 h 45 · Samedi 24 octobre",
+    sessionText: "Participez à une session animée par Anthony Azar, fondateur d'ICSI, pour comprendre comment préserver une collection dans le temps et comment le Cigar Peak-Flavor System® permet de prendre des décisions de conservation cohérentes et reproductibles.",
+    sessionItems: ["Humidité, température et conditions de conservation", "Choix et entretien de l'humidor", "Ouvert à tous les niveaux d'expérience"],
+    sessionNote: "Une conservation maîtrisée. Une qualité constante.",
+    flyerLabel: "ICSI au Cigar Culture Summit Africa 2026",
+    flyerAlt: "Session ICSI sur la conservation, la collection et l'investissement au Cigar Culture Summit Africa 2026",
+    summitAlt: "Cigar Culture Summit Africa 2026, avec InterTabac",
+    educationKicker: "Formation professionnelle",
+    educationTitle: "Vous souhaitez obtenir une certification professionnelle ?",
+    educationBody: "Découvrez le parcours de formation ICSI en quatre niveaux, destiné aux professionnels du cigare et aux amateurs passionnés.",
+    educationCta: "Découvrir les formations ICSI",
+    hospitalityKicker: "Solutions pour l'hospitalité",
+    hospitalityTitle: "Vous gérez un lounge ou un établissement hôtelier ?",
+    hospitalityBody: "Découvrez comment ICSI déploie le CPFS grâce à l'évaluation technique, à la formation des équipes, aux standards de conservation et de service, ainsi qu'à PredictorPro.",
+    hospitalityCta: "Découvrir le CPFS",
+  },
+};
+
 export default function EventRegistrationPage() {
+  const { locale } = useRouter();
+  const lang = (locale || "en").toLowerCase();
+  const c = pageCopy[lang] || pageCopy.en;
+
   return (
     <Layout>
       <Seo
-        title="ICSI at Cigar Culture Summit Africa 2026 | Johannesburg"
-        description="Discover ICSI at Cigar Culture Summit Africa 2026 in Johannesburg, exploring cigar preservation, professional education and scientific innovation."
+        title={c.seoTitle}
+        description={c.seoDescription}
         path="/event-africa"
       />
 
@@ -373,36 +439,33 @@ export default function EventRegistrationPage() {
             <div className="africa-hero-grid">
               <div className="africa-hero-main">
                 <div className="africa-kicker">
-                  Cigar Culture Summit Africa 2026 · Johannesburg
+                  {c.kicker}
                 </div>
                 <h1 className="africa-title">
-                  Meet ICSI in<br />
-                  Johannesburg
+                  {c.heroLine1}<br />
+                  {c.heroLine2}
                 </h1>
                 <div className="africa-rule" aria-hidden="true" />
                 <div className="africa-date">
-                  Emperor Casino · 23–25 October 2026
+                  {c.date}
                 </div>
                 <p className="africa-copy">
-                  Meet the International Cigar Sommelier Institute at the first
-                  Cigar Culture Summit Africa and discover how ICSI brings together
-                  professional education, applied science and digital intelligence
-                  for the modern cigar hospitality environment.
+                  {c.intro}
                 </p>
                 <div className="africa-actions">
-                  <Link href="/courses" className="africa-certification-button">
-                    <span>EXPLORE CERTIFICATIONS</span>
+                  <Link href="/courses" locale={lang} className="africa-certification-button">
+                    <span>{c.certificationCta}</span>
                     <span aria-hidden="true" className="africa-certification-arrow">→</span>
                   </Link>
                   <a href="#icsi-session" className="africa-button africa-button-secondary">
-                    See the ICSI session
+                    {c.sessionCta}
                   </a>
                 </div>
               </div>
               <div className="africa-summit-visual">
                 <img
                   src="/img/cigar-culture-summit-africa.png"
-                  alt="Cigar Culture Summit Africa 2026 powered by InterTabac"
+                  alt={c.summitAlt}
                   className="africa-summit-image"
                 />
               </div>
@@ -412,45 +475,40 @@ export default function EventRegistrationPage() {
           <section className="africa-session" id="icsi-session">
             <div className="africa-session-inner">
               <div className="africa-session-kicker">
-                Live Session · Stream B, Connoisseur's Deep Dive
+                {c.sessionKicker}
               </div>
               <h2 className="africa-session-title">
                 <span className="africa-session-title-line">
-                  Storage, Collection &
+                  {c.sessionTitle1}
                 </span>
                 <span className="africa-session-title-line">
-                  Investment
+                  {c.sessionTitle2}
                 </span>
               </h2>
               <div className="africa-session-subtitle">
-                How to Care for Your Cigars
+                {c.sessionSubtitle}
               </div>
               <div className="africa-session-rule" aria-hidden="true" />
               <div className="africa-session-details">
-                Workshop Room 1 · 13:45 · Saturday 24 October
+                {c.sessionDetails}
               </div>
               <p className="africa-session-text">
-                Join Anthony Azar, Founder of ICSI, for a working session on what
-                keeps a collection in condition over time, and how the Cigar
-                Peak-Flavor System® turns storage decisions into something you can
-                repeat.
+                {c.sessionText}
               </p>
               <ul className="africa-session-list">
-                <li>Humidity, temperature and storage conditions</li>
-                <li>Humidor selection and maintenance</li>
-                <li>Open to every level of experience</li>
+                {c.sessionItems.map((item) => <li key={item}>{item}</li>)}
               </ul>
               <p className="africa-session-note">
-                Measured storage. Consistent condition.
+                {c.sessionNote}
               </p>
             </div>
           </section>
 
-          <section className="africa-flyer-section" aria-label="ICSI at Cigar Culture Summit Africa 2026">
+          <section className="africa-flyer-section" aria-label={c.flyerLabel}>
             <div className="africa-flyer-wrap">
               <img
                 src="/img/Culture-summit-africa-flyer.png"
-                alt="ICSI Storage, Collection and Investment session at Cigar Culture Summit Africa 2026"
+                alt={c.flyerAlt}
                 className="africa-flyer-image"
                 loading="lazy"
               />
@@ -460,29 +518,27 @@ export default function EventRegistrationPage() {
           <section className="event-routes">
             <article className="event-route event-route-light">
               <div className="event-section-kicker">
-                Professional Education
+                {c.educationKicker}
               </div>
-              <h2>Interested in professional certification?</h2>
+              <h2>{c.educationTitle}</h2>
               <p>
-                Explore ICSI's structured four-level education pathway for
-                cigar professionals and serious enthusiasts.
+                {c.educationBody}
               </p>
-              <Link href="/courses" className="event-route-link">
-                Explore ICSI Education <span>→</span>
+              <Link href="/courses" locale={lang} className="event-route-link">
+                {c.educationCta} <span>→</span>
               </Link>
             </article>
 
             <article className="event-route event-route-dark">
               <div className="event-section-kicker">
-                Hospitality Solutions
+                {c.hospitalityKicker}
               </div>
-              <h2>Operate a lounge or hospitality venue?</h2>
+              <h2>{c.hospitalityTitle}</h2>
               <p>
-                Discover how ICSI implements CPFS through technical assessment,
-                team training, storage and serving standards, and PredictorPro.
+                {c.hospitalityBody}
               </p>
-              <Link href="/cpfs-implementation" className="event-route-link">
-                Explore CPFS <span>→</span>
+              <Link href="/cpfs-implementation" locale={lang} className="event-route-link">
+                {c.hospitalityCta} <span>→</span>
               </Link>
             </article>
           </section>
