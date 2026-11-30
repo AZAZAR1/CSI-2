@@ -7,6 +7,7 @@ export default function EventRegistrationPage() {
     <Layout>
       <Seo
         title="ICSI at Cigar Culture Summit Africa 2026 | Johannesburg"
+        description="Discover ICSI at Cigar Culture Summit Africa 2026 in Johannesburg, exploring cigar preservation, professional education and scientific innovation."
         path="/event-africa"
       />
 
