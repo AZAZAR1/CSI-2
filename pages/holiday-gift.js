@@ -16,7 +16,7 @@ export default function HolidayGiftPage() {
         .icsi-gift-page .serif { font-family: "Playfair Display", Georgia, serif; }
         .icsi-gift-page a { color: #601818; }
         .icsi-gift-page a:hover { opacity: .88; }
-        .icsi-gift-page a[href="/contact"] { color: #FFFFFF; }
+        .icsi-gift-page a[href="/contact?inquiry=christmas-level-i"] { color: #FFFFFF; }
         .icsi-gift-page img { max-width: 100%; height: auto; }
         @media(max-width:700px) {
           .icsi-gift-page section { padding-left: 20px !important; padding-right:20px !important; }
@@ -145,7 +145,7 @@ export default function HolidayGiftPage() {
 <p style={{margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#F1E4E4"}}>Share your details and the recipient's name. ICSI will reply personally to confirm the gift.</p>
 <p style={{margin: "0", fontSize: "14px", color: "#E9C9A0"}}>149 CHF instead of 199 CHF · Valid until 31 December 2026</p>
 </div>
-<div style={{flex: "1 1 440px", minWidth: "0", background: "#FFFFFF", color: "#1A1A1A", borderRadius: "6px", padding: "34px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "18px"}}><h3 style={{fontFamily: "'Playfair Display',Georgia,serif", fontSize: "30px", fontWeight: "500", margin: "0"}}>Request your personalised certificate</h3><p style={{fontSize: "15px", lineHeight: "1.7", margin: "0", color: "#514A47"}}>Use our contact form to provide your details and the name to appear on the certificate. Select “Holiday Season Offer - ICSI Level I (149 CHF)” as your enquiry type.</p><a href="/contact" style={{display: "inline-block", background: "#601818", color: "#FFFFFF", textDecoration: "none", padding: "17px 22px", borderRadius: "4px", textAlign: "center", fontSize: "13px", letterSpacing: "0.1em", fontWeight: "600"}}>REQUEST MY GIFT CERTIFICATE  →</a></div>
+<div style={{flex: "1 1 440px", minWidth: "0", background: "#FFFFFF", color: "#1A1A1A", borderRadius: "6px", padding: "34px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "18px"}}><h3 style={{fontFamily: "'Playfair Display',Georgia,serif", fontSize: "30px", fontWeight: "500", margin: "0"}}>Request your personalised certificate</h3><p style={{fontSize: "15px", lineHeight: "1.7", margin: "0", color: "#514A47"}}>Use our contact form to provide your details and the name to appear on the certificate. Select “Holiday Season Offer - ICSI Level I (149 CHF)” as your enquiry type.</p><a href="/contact?inquiry=christmas-level-i" style={{display: "inline-block", background: "#601818", color: "#FFFFFF", textDecoration: "none", padding: "17px 22px", borderRadius: "4px", textAlign: "center", fontSize: "13px", letterSpacing: "0.1em", fontWeight: "600"}}>REQUEST MY GIFT CERTIFICATE  →</a></div>
 </div>
 </section>
       </main>
