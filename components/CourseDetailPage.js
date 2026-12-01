@@ -30,6 +30,49 @@ const detailLabels = {
   },
 };
 
+
+// Level II process is shown only on its dedicated course page.
+const levelIIProcess = {
+  en: {
+    heading: "How Level II Works",
+    introduction: "Seven online modules, progressive assessments and personal mentor guidance lead to the final examination and certification decision.",
+    steps: [
+      { title: "Enrolment and mentor assignment", body: "An ICSI mentor is assigned to each candidate at the start of the course to guide their progression." },
+      { title: "Seven structured online modules", body: "The course consists of seven modules. At the end of each module, candidates complete a short online assessment. The next module becomes available after they successfully pass the preceding assessment." },
+      { title: "Practical webinar after Module 5", body: "After successfully completing Module 5, the candidate attends a live two-hour webinar with their assigned mentor. The session covers the practical elements of the course and allows the mentor to assess the candidate's proficiency." },
+      { title: "Final examination after Module 7", body: "After completing all seven modules, candidates must successfully pass a final examination." },
+      { title: "Examination Board review", body: "The ICSI Examination Board reviews the candidate's results and decides whether to issue the ICSI Level II certificate." },
+    ],
+    benefitsEyebrow: "Upon successful certification",
+    benefitsTitle: "Your next steps, supported",
+    benefitsIntro: "Successful candidates receive:",
+    benefits: [
+      "An Amazon gift voucher to help purchase a HumidiMeter device.",
+      "One month of complimentary access to the ICSI e-Sommelier mobile application.",
+    ],
+    footnote: "Certification is subject to successful examination and approval by the ICSI Examination Board.",
+  },
+  fr: {
+    heading: "Déroulement du Niveau II",
+    introduction: "Sept modules en ligne, des évaluations progressives et un accompagnement personnalisé par un mentor conduisent à l'examen final et à la décision de certification.",
+    steps: [
+      { title: "Inscription et attribution d'un mentor", body: "Un mentor ICSI est attribué à chaque candidat dès le début de la formation afin de l'accompagner tout au long de son parcours." },
+      { title: "Sept modules structurés en ligne", body: "La formation comprend sept modules. À la fin de chaque module, le candidat passe une courte évaluation en ligne. Le module suivant est accessible après la réussite de cette évaluation." },
+      { title: "Webinaire pratique après le module 5", body: "Après avoir réussi le module 5, le candidat participe à un webinaire en direct de deux heures avec son mentor. Cette séance couvre tous les éléments pratiques de la formation et permet au mentor d'évaluer son niveau de maîtrise." },
+      { title: "Examen final après le module 7", body: "Après avoir terminé les sept modules, le candidat doit réussir un examen final." },
+      { title: "Examen du dossier par le jury", body: "Le jury d'examen de l'ICSI examine les résultats du candidat et décide de la délivrance du certificat ICSI Niveau II." },
+    ],
+    benefitsEyebrow: "Après obtention de la certification",
+    benefitsTitle: "Des outils pour aller plus loin",
+    benefitsIntro: "Les candidats certifiés reçoivent :",
+    benefits: [
+      "Un bon cadeau Amazon pour contribuer à l'achat d'un appareil HumidiMeter.",
+      "Un mois d'accès gratuit à l'application mobile ICSI e-Sommelier.",
+    ],
+    footnote: "La certification est soumise à la réussite de l'examen et à la décision favorable du jury d'examen de l'ICSI.",
+  },
+};
+
 function makeCourseSchema(level, lang, details, url, labels) {
   const schema = {
     "@context": "https://schema.org",
@@ -79,6 +122,7 @@ export default function CourseDetailPage({ levelNumber }) {
   const seoDescription = level.body.length > 158 ? `${level.body.slice(0, 155).trimEnd()}…` : level.body;
   const format = levelNumber === "I" ? labels.format.online : levelNumber === "IV" ? labels.format.onsite : labels.format.self;
   const amount = details.funded ? labels.funded : `${details.priceCHF} CHF`;
+  const process = levelNumber === "II" ? levelIIProcess[lang] : null;
 
   return (
     <Layout>
@@ -131,6 +175,45 @@ export default function CourseDetailPage({ levelNumber }) {
             </div>
           </section>
         )}
+        {process && (
+          <>
+            <section className="icsiDetailBody icsiDetailProcess" aria-labelledby="level-ii-process-title">
+              <div className="icsiDetailContainer icsiDetailGrid">
+                <div className="icsiDetailSectionTitle">
+                  <span>03</span>
+                  <h2 id="level-ii-process-title">{process.heading}</h2>
+                </div>
+                <div>
+                  <p className="icsiDetailProcessIntro">{process.introduction}</p>
+                  <ol className="icsiDetailProcessSteps">
+                    {process.steps.map((step, index) => (
+                      <li key={step.title}>
+                        <span className="icsiDetailStepIndex">{String(index + 1).padStart(2, "0")}</span>
+                        <div><h3>{step.title}</h3><p>{step.body}</p></div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            </section>
+            <section className="icsiDetailBenefits" aria-labelledby="level-ii-benefits-title">
+              <div className="icsiDetailContainer icsiDetailGrid">
+                <div className="icsiDetailSectionTitle">
+                  <span>{process.benefitsEyebrow}</span>
+                  <h2 id="level-ii-benefits-title">{process.benefitsTitle}</h2>
+                </div>
+                <div className="icsiDetailBenefitsContent">
+                  <p>{process.benefitsIntro}</p>
+                  <ul>{process.benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
+                  <p className="icsiDetailBenefitsNote">{process.footnote}</p>
+                  <Link href={{ pathname: "/contact", query: { course: "level-ii" } }} locale={lang} className="icsiDetailPrimary">
+                    {labels.enquire}<span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
         <section className="icsiDetailLast">
           <div className="icsiDetailContainer">
             <h2>{labels.related}</h2>
@@ -175,6 +258,21 @@ export default function CourseDetailPage({ levelNumber }) {
         .icsiDetailOther a { min-height:90px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:24px; background:var(--bordeaux); color:var(--ivory); text-decoration:none; font:400 1.3rem "Playfair Display",Georgia,serif; }
         .icsiDetailOther a:hover { background:var(--ink); }
         .icsiDetailOther span { color:var(--lightGold); }
+        .icsiDetailProcess { background:var(--ivory); }
+        .icsiDetailProcessIntro { margin:0 0 35px; max-width:720px; font:300 1.08rem/1.75 Inter,sans-serif; }
+        .icsiDetailProcessSteps { list-style:none; margin:0; padding:0; border-top:1px solid rgba(22,22,31,.18); }
+        .icsiDetailProcessSteps li { display:grid; grid-template-columns:48px minmax(0,1fr); gap:24px; padding:28px 0; border-bottom:1px solid rgba(22,22,31,.18); }
+        .icsiDetailStepIndex { font:400 1.55rem/1 "Playfair Display",Georgia,serif; color:var(--crimson); }
+        .icsiDetailProcessSteps h3 { margin:0 0 12px; font:400 clamp(1.3rem,2vw,1.8rem)/1.15 "Playfair Display",Georgia,serif; }
+        .icsiDetailProcessSteps p { margin:0; max-width:680px; font:300 .97rem/1.75 Inter,sans-serif; }
+        .icsiDetailBenefits { padding:95px 0 105px; background:var(--bordeaux); color:var(--ivory); }
+        .icsiDetailBenefits .icsiDetailSectionTitle>span { color:var(--lightGold); text-transform:uppercase; letter-spacing:.12em; }
+        .icsiDetailBenefitsContent>p { margin:0 0 20px; font:300 1.05rem/1.7 Inter,sans-serif; }
+        .icsiDetailBenefitsContent ul { list-style:none; margin:0; padding:0; border-top:1px solid rgba(250,244,232,.22); }
+        .icsiDetailBenefitsContent li { padding:24px 0 24px 28px; position:relative; border-bottom:1px solid rgba(250,244,232,.22); font:400 1rem/1.65 Inter,sans-serif; }
+        .icsiDetailBenefitsContent li:before { content:""; position:absolute; top:34px; left:0; width:8px; height:8px; background:var(--gold); }
+        .icsiDetailBenefitsContent .icsiDetailBenefitsNote { margin-top:25px; font-size:.82rem; opacity:.75; }
+        .icsiDetailBenefits .icsiDetailPrimary { margin-top:16px; }
         @media(max-width:760px) { .icsiDetailHero { padding:40px 0 65px; } .icsiDetailEyebrow { margin-top:50px; } .icsiDetailFacts { grid-template-columns:1fr; } .icsiDetailFacts>div,.icsiDetailFacts>div+div { padding:22px 0; border-left:0; border-bottom:1px solid rgba(250,244,232,.2); } .icsiDetailBody { padding:65px 0; } .icsiDetailGrid,.icsiDetailTopics,.icsiDetailOther { grid-template-columns:1fr; } .icsiDetailLast { padding:65px 0 80px; } }
       `}</style>
     </Layout>
