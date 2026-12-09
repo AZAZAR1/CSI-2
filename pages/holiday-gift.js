@@ -7,7 +7,7 @@ export default function HolidayGiftPage() {
   return (
     <Layout>
       <Seo
-        title="ICSI Holiday Gift Certificate | Level I at 149 EUR"
+        title="ICSI Holiday Gift Certificate | Level I at 149 CHF"
         path="/holiday-gift"
       />
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
