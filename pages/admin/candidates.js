@@ -1,5 +1,5 @@
 // Replace pages/admin/candidates.js with this file.
-// ICSI Candidate Administration v2.1 — next-module suggestions; existing portal API contracts retained.
+// ICSI Candidate Administration v3.4 — payment, NDA, and automatic Module 0 onboarding.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Layout from "../../components/Layout";
 import Seo from "../../components/Seo";
@@ -107,19 +107,22 @@ const STATUS = {
   expiring: { label: "Expiring soon", detail: "Within the next 30 days" },
   expired: { label: "Expired", detail: "Access validity has ended" },
   unknown: { label: "Unknown", detail: "Expiry unavailable" },
+  pending: { label: "Pending onboarding", detail: "Course access locked" },
+  revoked: { label: "Revoked", detail: "Access withdrawn" },
 };
 
 function blankCandidate() {
   return {
     token: "", candidateId: "", name: "", email: "", course: "ccs",
     language: "en", expiresAt: DEFAULT_EXPIRY,
-    modules: DEFAULT_MODULES.map((module) => ({ ...module })),
+    modules: [],
   };
 }
 
 function candidateForm(item) {
   return {
     token: String(item.token || ""),
+    revision: Number(item.revision || 0),
     candidateId: String(item.candidateId || ""),
     name: String(item.name || ""),
     email: String(item.email || ""),
@@ -135,6 +138,8 @@ function candidateForm(item) {
 }
 
 function accessStatus(item, now) {
+  if (item.revokedAt) return "revoked";
+  if (item.onboarding && item.onboarding.stage !== "active") return "pending";
   if (item.expired === true) return "expired";
   const end = Date.parse(item.expiresAt || "");
   if (!Number.isFinite(end)) return "unknown";
@@ -312,7 +317,9 @@ function CandidateEditor({ item, courses, languages, candidates = [], loginUrl, 
   const [saved, setSaved] = useState(() => item?.token ? candidateForm(item) : null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [showToken, setShowToken] = useState(false);
+  const [rate, setRate] = useState("");
+  const [ndaLanguage, setNdaLanguage] = useState("");
+  const registrationId = useRef(null);
   const [savedWithoutToken, setSavedWithoutToken] = useState(false);
   const [moduleNotice, setModuleNotice] = useState("");
   const bodyRef = useRef(null);
@@ -345,7 +352,7 @@ function CandidateEditor({ item, courses, languages, candidates = [], loginUrl, 
   }
   function requestClose() {
     if (busy) return;
-    if (!dirty || window.confirm("Discard unsaved candidate changes?")) onClose();
+    if ((!dirty && !rate && !ndaLanguage) || window.confirm("Discard unsaved candidate changes?")) onClose();
   }
   async function save(event) {
     event.preventDefault();
@@ -358,8 +365,11 @@ function CandidateEditor({ item, courses, languages, candidates = [], loginUrl, 
     if (!form.candidateId.trim() || !form.name.trim() || !form.course.trim()) {
       setError("Enter a candidate ID, full name and course."); return;
     }
-    if (form.expiresAt.trim() && !Number.isFinite(Date.parse(form.expiresAt))) {
-      setError("Enter a valid expiry timestamp or clear the expiry field."); return;
+    if (!Number.isFinite(Date.parse(form.expiresAt))) {
+      setError("Enter a valid expiry timestamp."); return;
+    }
+    if (!item && (!rate || !form.email.trim() || Date.parse(form.expiresAt) <= Date.now())) {
+      setError("Select a payment rate, enter the candidate email, and choose a future access expiry."); return;
     }
     if (modules.some((module) => !module.slug || !module.title)) {
       setError("Each module must have both a slug and a title. Remove incomplete rows or complete them."); return;
@@ -369,17 +379,23 @@ function CandidateEditor({ item, courses, languages, candidates = [], loginUrl, 
     }
 
     const payload = {
-      token: form.token.trim() || undefined,
+      token: item ? form.token.trim() : undefined,
+      revision: item ? form.revision : undefined,
       candidate: {
         candidateId: form.candidateId.trim(), name: form.name.trim(), email: form.email.trim(),
         course: form.course.trim().toLowerCase(), language: form.language.trim().toLowerCase() || "en",
-        expiresAt: form.expiresAt.trim(), modules,
+        expiresAt: form.expiresAt.trim(), modules: item ? modules : [],
       },
     };
     try {
-      const result = await onSave(payload, Boolean(saved));
+      if (!item) {
+        registrationId.current ||= window.crypto.randomUUID();
+        payload.onboarding = { registrationId: registrationId.current, rate, ndaLanguage: ndaLanguage || form.language };
+      }
+      const result = await onSave(payload, Boolean(item));
       if (!result) return;
-      const next = { ...payload.candidate, token: result.token || payload.token || "" };
+      if (!item) return; // Parent opens the durable onboarding record.
+      const next = candidateForm(result.candidate);
       setForm(next);
       setBaseline(JSON.stringify(next));
       setSaved(next.token ? next : null);
@@ -389,25 +405,25 @@ function CandidateEditor({ item, courses, languages, candidates = [], loginUrl, 
   }
 
   return <Modal title={saved ? "Edit candidate" : "New candidate"}
-    subtitle={saved ? (saved.candidateId || saved.name || "Manage candidate and course access") : "Create a candidate record and grant course portal access."}
+    subtitle={saved ? (saved.candidateId || saved.name || "Manage candidate and course access") : "Register a candidate and automatically email the selected payment link."}
     onClose={requestClose} busy={busy}>
     <form onSubmit={save} className="ica-editor-form">
       <div className="ica-dialog-body" ref={bodyRef}>
         <Notice error onDismiss={() => setError("")}>{error}</Notice>
         <fieldset disabled={busy || savedWithoutToken} className="ica-fieldset">
           <section className="ica-editor-section">
-            <div className="ica-section-heading"><span className="ica-section-icon"><Icon name="users"/></span><div><h3>Candidate information</h3><p>Identity and contact details.</p></div></div>
+            <div className="ica-section-heading"><span className="ica-section-icon"><Icon name="users"/></span><div><h3>Candidate information</h3><p>{item?.onboarding?"Identity is fixed to the accepted NDA.":"Identity and contact details."}</p></div></div>
             <div className="ica-form-grid">
-              <Field label="Candidate ID *"><input required value={form.candidateId} onChange={(e) => update("candidateId", e.target.value)} placeholder="CCS-2026-016"/></Field>
-              <Field label="Full name *"><input required value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Candidate full name"/></Field>
-              <Field label="Email address" wide><input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="candidate@example.com"/></Field>
+              <Field label="Candidate ID *"><input readOnly={Boolean(item?.onboarding)} required value={form.candidateId} onChange={(e) => update("candidateId", e.target.value)} placeholder="CCS-2026-016"/></Field>
+              <Field label="Full name *"><input readOnly={Boolean(item?.onboarding)} required value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Candidate full name"/></Field>
+              <Field label={item ? "Email address" : "Email address *"} wide><input readOnly={Boolean(item?.onboarding)} required={!item} type="email" value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="candidate@example.com"/></Field>
             </div>
           </section>
           <section className="ica-editor-section">
             <div className="ica-section-heading"><span className="ica-section-icon"><Icon name="book"/></span><div><h3>Course configuration</h3><p>Programme, language and portal validity.</p></div></div>
             <div className="ica-form-grid">
               <Field label="Course folder *" hint="Must match the portal folder (e.g. ccs, acs, amc).">
-                <input required list="ica-course-options" value={form.course} onChange={(e) => update("course", e.target.value)} placeholder="ccs"/>
+                <input readOnly={Boolean(item?.onboarding)} required list="ica-course-options" value={form.course} onChange={(e) => update("course", e.target.value)} placeholder="ccs"/>
                 <datalist id="ica-course-options">{[...new Set(["ccs", "acs", "amc", ...courses])].map((course) => <option key={course} value={course}/>)}</datalist>
               </Field>
               <Field label="Module language"><select value={form.language} onChange={(e) => update("language", e.target.value)}>
@@ -416,20 +432,21 @@ function CandidateEditor({ item, courses, languages, candidates = [], loginUrl, 
               <Field label="Expiry date (UTC)" hint="Changing the date retains the timestamp’s UTC time.">
                 <input type="date" value={datePart(form.expiresAt)} onChange={(e) => update("expiresAt", changeExpiryDate(e.target.value, form.expiresAt))}/>
               </Field>
-              <Field label="Expiry timestamp" hint="ISO timestamp; edit for an exact time or leave blank if appropriate.">
+              <Field label="Expiry timestamp" hint="ISO timestamp; enter an exact expiry time.">
                 <input value={form.expiresAt} onChange={(e) => update("expiresAt", e.target.value)} placeholder={DEFAULT_EXPIRY}/>
               </Field>
             </div>
-            {!saved && <details className="ica-advanced"><summary>Advanced: specify an access token</summary>
-              <Field label="Custom access token" hint="Leave blank to auto-generate. Do not reuse an existing candidate token.">
-                <span className="ica-input-with-action"><input type={showToken ? "text" : "password"} autoComplete="off" value={form.token} onChange={(e) => update("token", e.target.value)} placeholder="Auto-generated if blank"/>
-                <button type="button" className="ica-icon-btn" aria-label={showToken ? "Hide custom token" : "Show custom token"} onClick={() => setShowToken(!showToken)}><Icon name={showToken ? "eyeOff" : "eye"}/></button></span>
-              </Field>
-            </details>}
           </section>
-          <section className="ica-editor-section">
+          {!item && <section className="ica-editor-section">
+            <div className="ica-section-heading"><span className="ica-section-icon"><Icon name="mail"/></span><div><h3>Onboarding and payment</h3><p>Select the rate and undertaking language. The payment request will be emailed immediately.</p></div></div>
+            <div className="ica-form-grid">
+              <Field label="Payment rate *" hint="Uses the configured Stripe link for this course."><select required value={rate} onChange={e=>setRate(e.target.value)}><option value="">Choose a rate</option><option value="standard">Standard rate</option><option value="discounted">Discounted rate</option></select></Field>
+              <Field label="NDA language"><select value={ndaLanguage||form.language} onChange={e=>setNdaLanguage(e.target.value)}><option value="en">English (EN)</option><option value="fr">Français (FR)</option></select></Field>
+            </div>
+            <div className="ica-onboarding-lock"><Icon name="shield"/> <span>Access remains locked until payment is confirmed and the candidate accepts the NDA. Module 0 and login details are then issued automatically.</span></div>
+          </section>}
+          {item &&           <section className="ica-editor-section">
             <div className="ica-section-heading"><span className="ica-section-icon"><Icon name="book"/></span><div><h3>Course modules <span className="ica-count">{form.modules.length}</span></h3><p>Confirm the slugs and titles match the selected course and language.</p></div></div>
-            {!saved && <p className="ica-help">The original CCS module template is prefilled. Review and replace it where needed for other courses or languages.</p>}
             <div className="ica-module-list">
               <div className="ica-module-labels"><span>Module slug</span><span>Display title</span><span/></div>
               {form.modules.map((module, index) => <div className="ica-module-row" key={index}>
@@ -442,7 +459,8 @@ function CandidateEditor({ item, courses, languages, candidates = [], loginUrl, 
             <Button icon="plus" onClick={addModule}>Add module</Button>
             {moduleNotice && <p className="ica-help" role="status" style={{ marginTop: 8 }}>{moduleNotice}</p>}
           </section>
-          {saved?.token && <AccessDetails candidate={saved} loginUrl={loginUrl}
+          }
+          {item && saved?.token && <AccessDetails candidate={saved} loginUrl={loginUrl}
             copy={async (value, label) => {
               try { await copy(value); setMessage(label); setError(""); }
               catch (err) { setError(err.message); }
@@ -450,13 +468,94 @@ function CandidateEditor({ item, courses, languages, candidates = [], loginUrl, 
         </fieldset>
       </div>
       <div className="ica-dialog-footer">
-        <span className="ica-help" role="status">{message || (savedWithoutToken ? "Saved — check directory for token" : dirty ? "Unsaved changes" : saved ? "Saved record" : "Token generated on save")}</span>
+        <span className="ica-help" role="status">{message || (savedWithoutToken ? "Saved — check directory for token" : dirty ? "Unsaved changes" : saved ? "Saved record" : "Payment email sent on registration")}</span>
         <div className="ica-actions">
           <Button onClick={requestClose} disabled={busy}>{(saved || savedWithoutToken) && !dirty ? "Done" : "Cancel"}</Button>
-          <Button variant="primary" type="submit" icon="check" disabled={busy || savedWithoutToken}>{busy ? "Saving…" : saved ? "Save changes" : "Create candidate"}</Button>
+          <Button variant="primary" type="submit" icon="check" disabled={busy || savedWithoutToken}>{busy ? "Saving…" : saved ? "Save changes" : "Register & send payment link"}</Button>
         </div>
       </div>
     </form>
+  </Modal>;
+}
+
+
+function onboardingStage(item) {
+  if (item.revokedAt) return "revoked";
+  return item.onboarding?.stage || "legacy";
+}
+const WORKFLOW_LABEL = { awaiting_payment:"Awaiting payment", awaiting_nda:"Awaiting NDA", active:"Onboarded", revoked:"Revoked", legacy:"Existing enrolment" };
+function emailLabel(email) {
+  if (!email) return "Not yet queued";
+  return email.state==="sent"?"Submitted to Resend":email.state==="failed"?"Submission failed":"Queued";
+}
+function when(value) {
+  return value ? new Date(value).toLocaleString("en-GB") : "—";
+}
+function OnboardingDialog({ candidate, busy, loading, onClose, onAction, onRefresh }) {
+  const [reference,setReference]=useState("");
+  const [error,setError]=useState("");
+  const [message,setMessage]=useState("");
+  const [archive,setArchive]=useState(null);
+  const o=candidate.onboarding, stage=onboardingStage(candidate);
+  const locked=busy||loading, nda=o.nda;
+  const ndaExpired=nda && !nda.acceptedAt && Date.parse(nda.expiresAt)<=Date.now();
+  useEffect(()=>{setArchive(null);},[nda?.issuedAt,nda?.acceptedAt]);
+  async function action(name,prompt) {
+    if(locked)return;
+    if(prompt&&!window.confirm(prompt))return;
+    setError("");setMessage("");
+    try {
+      const result=await onAction(candidate.token,name,{reference});
+      if(!result)return;
+      if(name==="archive"){setArchive(result.archive);return;}
+      const updated=result.candidate;
+      const mail=name==="confirm_payment"||name==="reissue_nda"||name==="retry_nda"?updated?.onboarding?.nda?.email:
+        name==="retry_payment"?updated?.onboarding?.payment?.email:updated?.onboarding?.accessEmail;
+      setMessage(mail?.state==="failed"?"Record updated. Email submission failed; retry below.":mail?.state==="sent"?"Record updated. Email submitted to Resend.":"Record updated. Check email status.");
+    } catch(err){setError(err.message||"Action failed.");}
+  }
+  function downloadArchive(){
+    const d=archive.document;
+    const text=["ICSI acceptance record","Document SHA-256: "+archive.digest,"Issued: "+archive.issuedAt,"Accepted: "+(archive.acceptedAt||"Not accepted"),"--- Original document (digest covers this text only) ---",archive.text].join("\n\n");
+    const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+    const a=document.createElement("a");a.href=url;a.download="ICSI_NDA_"+String(d.candidateId).replace(/[^a-z0-9_-]/gi,"_")+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  const resendPrompt="Send or retry this email? If the provider already accepted an earlier attempt, a fresh resend may produce another message.";
+  return <Modal title="Candidate onboarding" subtitle={candidate.name+" · "+candidate.candidateId} onClose={onClose} busy={busy}>
+    <div className="ica-dialog-body">
+      <Notice error>{error}</Notice><Notice>{message}</Notice>
+      <div className="ica-onboarding-lock"><Icon name={stage==="active"?"check":"shield"}/><span><strong>{WORKFLOW_LABEL[stage]}</strong> · Registered {when(o.registeredAt)}</span></div>
+      <section className="ica-workflow-step">
+        <div className="ica-section-heading"><span className="ica-section-icon"><Icon name="mail"/></span><div><h3>1. Payment request</h3><p>{o.payment.rate==="standard"?"Standard rate":"Discounted rate"} · {emailLabel(o.payment.email)}</p></div></div>
+        {o.payment.email?.sentAt&&<p className="ica-help">Email submitted: {when(o.payment.email.sentAt)}</p>}
+        {o.payment.email?.lastError&&<p className="ica-help ica-danger-text">{o.payment.email.lastError}</p>}
+        {stage==="awaiting_payment"&&<Button icon="refresh" disabled={locked} onClick={()=>action("retry_payment",resendPrompt)}>{o.payment.email?.state==="sent"?"Resend payment link":"Retry payment email"}</Button>}
+      </section>
+      <section className="ica-workflow-step">
+        <div className="ica-section-heading"><span className="ica-section-icon"><Icon name="check"/></span><div><h3>2. Payment confirmation</h3><p>{o.payment.confirmedAt?"Confirmed "+when(o.payment.confirmedAt):"Awaiting admin confirmation"}</p></div></div>
+        {o.payment.reference&&<p className="ica-help">Reference: {o.payment.reference}</p>}
+        {stage==="awaiting_payment"&&<>
+          <Field label="Payment reference (optional)"><input value={reference} maxLength={240} disabled={locked} onChange={e=>setReference(e.target.value)} placeholder="Stripe payment or receipt reference"/></Field>
+          <Button variant="primary" icon="check" className="ica-workflow-cta" disabled={locked} onClick={()=>action("confirm_payment","Confirm that you have verified receipt of payment? This will automatically send the selected NDA.")}>Confirm payment & send NDA</Button>
+        </>}
+      </section>
+      <section className="ica-workflow-step">
+        <div className="ica-section-heading"><span className="ica-section-icon"><Icon name="book"/></span><div><h3>3. Confidentiality undertaking</h3><p>{languageLabel(o.ndaLanguage)} · {nda?.acceptedAt?"Accepted":nda?emailLabel(nda.email):"Not issued"}</p></div></div>
+        {nda&&<div className="ica-workflow-meta"><span>Issued: {when(nda.issuedAt)}</span><span>Link expires: {when(nda.expiresAt)}</span><span>Accepted: {when(nda.acceptedAt)}</span><span>Version: {nda.version}</span></div>}
+        {stage==="awaiting_nda"&&<div className="ica-actions ica-workflow-cta">
+          <Button icon="refresh" disabled={locked||ndaExpired} onClick={()=>action("retry_nda",resendPrompt)}>{nda?.email?.state==="sent"?"Resend NDA":"Retry NDA email"}</Button>
+          <Button icon="key" disabled={locked} onClick={()=>action("reissue_nda","Issue a new NDA link? The previous link will no longer be valid.")}>{ndaExpired?"Issue new link (expired)":"Reissue NDA link"}</Button>
+        </div>}
+        {nda&&<Button className="ica-workflow-cta" icon="book" disabled={locked} onClick={()=>action("archive")}>View {nda.acceptedAt?"accepted":"issued"} NDA</Button>}
+        {archive&&<div className="ica-archive"><strong>{archive.document.title}</strong><p className="ica-help">Accepted: {when(archive.acceptedAt)} · {archive.document.version}</p><p className="ica-help" style={{overflowWrap:"anywhere"}}>SHA-256: {archive.digest}</p><p>{archive.document.candidateName} · {archive.document.candidateEmail}</p><p>{archive.document.greeting}</p>{archive.document.intro.map((p,i)=><p key={i}>{p}</p>)}<strong>{archive.document.lead}</strong><ol>{archive.document.terms.map((term,i)=><li key={i}>{term}</li>)}</ol><p>{archive.document.closing}</p><strong>{archive.document.declarationTitle}</strong><p>{archive.document.declaration}</p><Button icon="copy" onClick={downloadArchive}>Download archived text</Button></div>}
+      </section>
+      <section className="ica-workflow-step">
+        <div className="ica-section-heading"><span className="ica-section-icon"><Icon name="key"/></span><div><h3>4. Course activation</h3><p>{stage==="active"?"Module 0 assigned automatically · "+when(o.activatedAt):stage==="revoked"?"Access revoked":"Locked until NDA acceptance"}</p></div></div>
+        {o.accessEmail&&<p className="ica-help">Access email: {emailLabel(o.accessEmail)}{o.accessEmail.sentAt?" · "+when(o.accessEmail.sentAt):""}</p>}
+        {stage==="active"&&<Button icon="mail" className="ica-workflow-cta" disabled={locked} onClick={()=>action("retry_access",resendPrompt)}>{o.accessEmail?.state==="sent"?"Resend access email":"Retry access email"}</Button>}
+      </section>
+    </div>
+    <div className="ica-dialog-footer"><span className="ica-help">Email status shows provider submission, not delivery.</span><div className="ica-actions"><Button icon="refresh" onClick={onRefresh} disabled={locked}>Refresh status</Button><Button variant="primary" onClick={onClose} disabled={busy}>Done</Button></div></div>
   </Modal>;
 }
 
@@ -483,6 +582,8 @@ export default function AdminCandidates() {
   const [sort, setSort] = useState("name");
   const [pageSize, setPageSize] = useState(15);
   const [page, setPage] = useState(1);
+  const [workflowToken,setWorkflowToken]=useState(null);
+  const [workflowFilter,setWorkflowFilter]=useState("all");
   const readRef = useRef(null);
   const mutationRef = useRef(false);
   const editorCounter = useRef(0);
@@ -492,7 +593,7 @@ export default function AdminCandidates() {
     readRef.current = null;
     sessionWrite("");
     setAdminKey(""); setKeyDraft(""); setShowKey(false);
-    setItems([]); setEditor(null); setRevoke(null);
+    setItems([]); setEditor(null); setRevoke(null); setWorkflowToken(null);setWorkflowFilter("all");
     setLastSync(null); setLoading(false); setAuthLoading(false);
     setSuccess(""); setError(message);
     setQuery(""); setCourse("all"); setLanguage("all"); setStatus("all");
@@ -550,6 +651,12 @@ export default function AdminCandidates() {
     return () => window.clearInterval(timer);
   }, [adminKey]);
 
+  useEffect(()=>{
+    if(!adminKey||!workflowToken||busy)return undefined;
+    const timer=window.setInterval(()=>{if(!readRef.current)fetchList(adminKey);},20000);
+    return()=>window.clearInterval(timer);
+  },[adminKey,workflowToken,busy,fetchList]);
+
   const connect = (event) => {
     event.preventDefault();
     if (loading || authLoading || !keyDraft.trim()) return;
@@ -561,8 +668,10 @@ export default function AdminCandidates() {
   })), [items, now]);
   const counts = useMemo(() => allCandidates.reduce((totals, item) => {
     totals[item.computedStatus]++; return totals;
-  }, { active: 0, expiring: 0, expired: 0, unknown: 0 }), [allCandidates]);
+  }, { active: 0, expiring: 0, expired: 0, unknown: 0, pending: 0, revoked:0 }), [allCandidates]);
 
+  const workflowCounts = useMemo(()=>items.reduce((counts,item)=>{counts[onboardingStage(item)]++;return counts;},{awaiting_payment:0,awaiting_nda:0,active:0,revoked:0,legacy:0}),[items]);
+  const currentWorkflow=items.find(item=>item.token===workflowToken&&item.onboarding);
   const courses = useMemo(() => [...new Set(items.map((item) => String(item.course || "").toLowerCase()).filter(Boolean))].sort(), [items]);
   const languages = useMemo(() => [...new Set(items.map((item) => String(item.language || "en").toLowerCase()))].sort(), [items]);
 
@@ -573,7 +682,7 @@ export default function AdminCandidates() {
       return words.every((word) => searchable.includes(word)) &&
         (course === "all" || String(item.course || "").toLowerCase() === course) &&
         (language === "all" || String(item.language || "en").toLowerCase() === language) &&
-        (status === "all" || status === item.computedStatus);
+        (status === "all" || status === item.computedStatus) && (workflowFilter==="all"||onboardingStage(item)===workflowFilter);
     }).sort((a, b) => {
       const byName = String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" });
       if (sort === "id") return String(a.candidateId || "").localeCompare(String(b.candidateId || ""), undefined, { numeric: true }) || byName;
@@ -583,19 +692,19 @@ export default function AdminCandidates() {
       }
       return byName || String(a.candidateId || "").localeCompare(String(b.candidateId || ""));
     });
-  }, [allCandidates, query, course, language, status, sort]);
+  }, [allCandidates, query, course, language, status, sort,workflowFilter]);
 
-  useEffect(() => { setPage(1); }, [query, course, language, status, sort, pageSize]);
+  useEffect(() => { setPage(1); }, [query, course, language, status, sort, pageSize,workflowFilter]);
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const safePage = Math.min(page, pageCount);
   useEffect(() => { if (page > pageCount) setPage(pageCount); }, [page, pageCount]);
   const start = (safePage - 1) * pageSize;
   const visible = filtered.slice(start, start + pageSize);
   const loginUrl = portalBase ? portalBase + "/portal/login" : "";
-  const hasFilters = Boolean(query || course !== "all" || language !== "all" || status !== "all");
+  const hasFilters = Boolean(query || course !== "all" || language !== "all" || status !== "all" || workflowFilter !== "all");
 
   function clearFilters() {
-    setQuery(""); setCourse("all"); setLanguage("all"); setStatus("all"); setPage(1);
+    setQuery(""); setCourse("all"); setLanguage("all"); setStatus("all");setWorkflowFilter("all"); setPage(1);
   }
   function openEditor(item = null) {
     setSuccess(""); setEditor({ id: ++editorCounter.current, item });
@@ -611,31 +720,40 @@ export default function AdminCandidates() {
     catch (err) { setError(err.message); }
   }
 
+  function mergeCandidate(next) {
+    if(!next?.token)return;
+    setItems(previous=>previous.some(item=>item.token===next.token)?previous.map(item=>item.token===next.token?next:item):[...previous,next]);
+  }
   async function saveCandidate(payload, editing) {
     if (mutationRef.current || !adminKey) return null;
-    if (!editing && payload.token && items.some((item) => item.token === payload.token)) {
-      throw new Error("That access token belongs to an existing candidate. Edit the existing record or leave the token blank.");
-    }
-    mutationRef.current = true; setBusy(true); setError(""); setSuccess("");
+    mutationRef.current=true;setBusy(true);setError("");setSuccess("");
     try {
-      const result = await portalRequest("/api/portal/admin/upsertCandidate", adminKey, { payload });
-      // The write succeeded even if reloading the directory fails.
-      const token = result.token || payload.token;
-      if (token) {
-        setItems((previous) => {
-          const next = { ...payload.candidate, token };
-          const index = previous.findIndex((item) => item.token === token);
-          if (index < 0) return [...previous, next];
-          return previous.map((item, i) => i === index ? { ...item, ...next, expired: undefined } : item);
-        });
+      const result=await portalRequest("/api/portal/admin/upsertCandidate",adminKey,{payload});
+      mergeCandidate(result.candidate);
+      if(!editing){
+        setEditor(null);
+        setWorkflowToken(result.token);
+        setStatus("all");setWorkflowFilter("all");setCourse("all");setLanguage("all");setQuery("");setPage(1);
       }
-      const refreshed = await fetchList(adminKey);
-      setSuccess(refreshed ? "Candidate saved." : "Candidate saved; directory refresh did not complete.");
+      await fetchList(adminKey);
+      setSuccess(editing?"Candidate saved.":result.candidate?.onboarding?.payment?.email?.state==="failed"?"Candidate registered. Payment email failed; retry in onboarding.":"Candidate registered. Check the payment email status in onboarding.");
       return result;
-    } catch (err) {
-      if (err.status === 401 || err.status === 403) signOut("Admin session rejected. Please reconnect.");
+    }catch(err){
+      if(err.status===401||err.status===403)signOut("Admin session rejected. Please reconnect.");
       throw err;
-    } finally { mutationRef.current = false; setBusy(false); }
+    }finally{mutationRef.current=false;setBusy(false);}
+  }
+  async function workflowAction(token,action,details) {
+    if(mutationRef.current||!adminKey)return null;
+    mutationRef.current=true;setBusy(true);setError("");setSuccess("");
+    try {
+      const result=await portalRequest("/api/portal/admin/onboarding",adminKey,{payload:{token,action,...details}});
+      if(action!=="archive"){mergeCandidate(result.candidate);await fetchList(adminKey);}
+      return result;
+    }catch(err){
+      if(err.status===401||err.status===403)signOut("Admin session rejected. Please reconnect.");
+      throw err;
+    }finally{mutationRef.current=false;setBusy(false);}
   }
 
   async function confirmRevoke() {
@@ -644,7 +762,7 @@ export default function AdminCandidates() {
     const token = revoke.token;
     try {
       await portalRequest("/api/portal/admin/deleteCandidate", adminKey, { payload: { token } });
-      setItems((previous) => previous.filter((item) => item.token !== token));
+      setItems(previous=>previous.map(item=>item.token===token?{...item,revokedAt:new Date().toISOString()}:item));
       setRevoke(null);
       const refreshed = await fetchList(adminKey);
       setSuccess(refreshed ? "Candidate access revoked." : "Access revoked; directory refresh did not complete.");
@@ -688,10 +806,14 @@ export default function AdminCandidates() {
             </div>
           </div>
           <div className="ica-metrics" aria-label="Candidate access overview">
-            <Metric label="Total candidates" icon="users" tone="neutral" value={items.length} detail={counts.unknown ? counts.unknown + " with unknown expiry" : "All registered records"} selected={status === "all"} onClick={() => setStatus("all")}/>
-            <Metric label="Active access" icon="check" tone="green" value={counts.active} detail="More than 30 days remaining" selected={status === "active"} onClick={() => setStatus("active")}/>
-            <Metric label="Expiring soon" icon="clock" tone="amber" value={counts.expiring} detail="Within the next 30 days" selected={status === "expiring"} onClick={() => setStatus("expiring")}/>
-            <Metric label="Expired access" icon="alert" tone="red" value={counts.expired} detail="Access validity has ended" selected={status === "expired"} onClick={() => setStatus("expired")}/>
+            <Metric label="Total candidates" icon="users" tone="neutral" value={items.length} detail={counts.unknown ? counts.unknown + " with unknown expiry" : "All registered records"} selected={status === "all"} onClick={() => {setStatus("all");setWorkflowFilter("all");}}/>
+            <Metric label="Active access" icon="check" tone="green" value={counts.active} detail="More than 30 days remaining" selected={status === "active"} onClick={() => {setStatus("active");setWorkflowFilter("all");}}/>
+            <Metric label="Expiring soon" icon="clock" tone="amber" value={counts.expiring} detail="Within the next 30 days" selected={status === "expiring"} onClick={() => {setStatus("expiring");setWorkflowFilter("all");}}/>
+            <Metric label="Expired access" icon="alert" tone="red" value={counts.expired} detail="Access validity has ended" selected={status === "expired"} onClick={() => {setStatus("expired");setWorkflowFilter("all");}}/>
+          </div>
+          <div className="ica-onboard-summary" aria-label="Onboarding workflow">
+            <strong>Onboarding</strong>
+            {["awaiting_payment","awaiting_nda","active"].map(stage=><Button key={stage} variant={workflowFilter===stage?"primary":""} aria-pressed={workflowFilter===stage} onClick={()=>{setStatus("all");setWorkflowFilter(workflowFilter===stage?"all":stage);}}>{WORKFLOW_LABEL[stage]} <span className="ica-count">{workflowCounts[stage]}</span></Button>)}
           </div>
           <Notice error onDismiss={() => setError("")}>{error}</Notice>
           <Notice onDismiss={() => setSuccess("")}>{success}</Notice>
@@ -705,20 +827,22 @@ export default function AdminCandidates() {
               <label className="ica-filter"><span>Course</span><select aria-label="Filter by course" value={course} onChange={(e) => setCourse(e.target.value)}><option value="all">All courses</option>{courses.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}</select></label>
               <label className="ica-filter"><span>Language</span><select aria-label="Filter by language" value={language} onChange={(e) => setLanguage(e.target.value)}><option value="all">All languages</option>{languages.map((item) => <option key={item} value={item}>{languageLabel(item)}</option>)}</select></label>
               <label className="ica-filter"><span>Access status</span><select aria-label="Filter by access status" value={status} onChange={(e) => setStatus(e.target.value)}><option value="all">All statuses</option>{Object.keys(STATUS).map((key) => <option key={key} value={key}>{STATUS[key].label}</option>)}</select></label>
+              <label className="ica-filter"><span>Onboarding</span><select aria-label="Filter onboarding" value={workflowFilter} onChange={e=>setWorkflowFilter(e.target.value)}><option value="all">All onboarding</option>{Object.entries(WORKFLOW_LABEL).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
               {hasFilters && <Button variant="ghost" onClick={clearFilters} icon="close">Clear</Button>}
             </div>
             {visible.length ? <div className="ica-table-scroll">
               <table className="ica-table" role="table">
                 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Candidate</th><th scope="col" role="columnheader">Course / language</th><th scope="col" role="columnheader">Modules</th><th scope="col" role="columnheader">Access expiry (UTC)</th><th scope="col" role="columnheader">Actions</th></tr></thead>
                 <tbody role="rowgroup">{visible.map((item, index) => <tr role="row" key={item.token || item.candidateId + "-" + (start + index)}>
-                  <td role="cell"><div className="ica-person"><div className="ica-avatar" aria-hidden="true">{initials(item.name)}</div><div className="ica-person-meta"><strong>{item.name || "Unnamed candidate"}</strong><span>{item.candidateId || "No ID"}{item.email ? " · " + item.email : ""}</span></div></div></td>
+                  <td role="cell"><div className="ica-person"><div className="ica-avatar" aria-hidden="true">{initials(item.name)}</div><div className="ica-person-meta"><strong>{item.name || "Unnamed candidate"}</strong><span>{item.candidateId || "No ID"}{item.email ? " · " + item.email : ""}</span>{item.onboarding&&<span className="ica-workflow-label">{WORKFLOW_LABEL[onboardingStage(item)]}{(onboardingStage(item)==="awaiting_payment"?item.onboarding.payment.email: onboardingStage(item)==="awaiting_nda"?item.onboarding.nda?.email:item.onboarding.accessEmail)?.state==="failed"?" · Email retry required":""}</span>}</div></div></td>
                   <td role="cell"><div className="ica-course-cell"><strong>{String(item.course || "—").toUpperCase()}</strong><span>{languageLabel(item.language)}</span></div></td>
                   <td role="cell"><span className="ica-module-count">{Array.isArray(item.modules) ? item.modules.length : "—"}</span></td>
                   <td role="cell"><div className="ica-expiry"><StatusPill status={item.computedStatus}/><span title={item.expiresAt || "Expiry unavailable"}>{dateLabel(item.expiresAt)}</span></div></td>
                   <td role="cell"><div className="ica-row-actions">
-                    <Button icon="edit" onClick={() => openEditor(item)} disabled={busy || loading || !item.token} aria-label={"Edit " + (item.name || item.candidateId)}>Edit</Button>
-                    <button type="button" className="ica-icon-btn" title="Copy login URL and token" aria-label={"Copy access for " + (item.name || item.candidateId)} disabled={busy || loading || !item.token || !loginUrl} onClick={() => copyAccess(item)}><Icon name="copy" size={17}/></button>
-                    <button type="button" className="ica-icon-btn ica-danger-text" title="Revoke access" aria-label={"Revoke access for " + (item.name || item.candidateId)} disabled={busy || loading || !item.token} onClick={() => { setRevokeError(""); setRevoke(item); }}><Icon name="trash" size={17}/></button>
+                    {item.onboarding&&<Button icon="book" onClick={()=>setWorkflowToken(item.token)} disabled={busy||loading||!item.token} aria-label={"Onboarding "+(item.name||item.candidateId)}>Onboarding</Button>}
+                    <Button icon="edit" onClick={() => openEditor(item)} disabled={busy || loading || !item.token || item.computedStatus==="pending" || item.revokedAt} aria-label={"Edit " + (item.name || item.candidateId)}>Edit</Button>
+                    <button type="button" className="ica-icon-btn" title="Copy login URL and token" aria-label={"Copy access for " + (item.name || item.candidateId)} disabled={busy || loading || !item.token || !loginUrl || item.computedStatus==="pending" || item.revokedAt} onClick={() => copyAccess(item)}><Icon name="copy" size={17}/></button>
+                    <button type="button" className="ica-icon-btn ica-danger-text" title="Revoke access" aria-label={"Revoke access for " + (item.name || item.candidateId)} disabled={busy || loading || !item.token || item.revokedAt} onClick={() => { setRevokeError(""); setRevoke(item); }}><Icon name="trash" size={17}/></button>
                   </div></td>
                 </tr>)}</tbody>
               </table>
@@ -737,8 +861,9 @@ export default function AdminCandidates() {
         </section>}
       </div>
       {adminKey && editor && <CandidateEditor key={editor.id} item={editor.item} courses={courses} languages={languages} candidates={items} loginUrl={loginUrl} busy={busy} onClose={() => setEditor(null)} onSave={saveCandidate} copy={copy}/>}
-      {adminKey && revoke && <Modal compact title="Revoke candidate access?" subtitle="This removes the candidate's existing portal access through the current admin API." onClose={() => setRevoke(null)} busy={busy}>
-        <div className="ica-dialog-body"><Notice error>{revokeError}</Notice><div className="ica-revoke-card"><strong>{revoke.name || "Candidate"}</strong><span>{revoke.candidateId || "—"}{revoke.email ? " · " + revoke.email : ""}</span><span>{String(revoke.course || "—").toUpperCase()} · {languageLabel(revoke.language)}</span></div><p className="ica-help">Only proceed if you intend to remove this candidate’s access. The portal will no longer show this record after a successful revocation.</p></div>
+      {adminKey&&currentWorkflow&&<OnboardingDialog key={workflowToken} candidate={currentWorkflow} busy={busy} loading={loading} onClose={()=>setWorkflowToken(null)} onAction={workflowAction} onRefresh={()=>fetchList(adminKey)}/>}
+      {adminKey && revoke && <Modal compact title="Revoke candidate access?" subtitle="This disables the candidate’s portal access and retains the audit record." onClose={() => setRevoke(null)} busy={busy}>
+        <div className="ica-dialog-body"><Notice error>{revokeError}</Notice><div className="ica-revoke-card"><strong>{revoke.name || "Candidate"}</strong><span>{revoke.candidateId || "—"}{revoke.email ? " · " + revoke.email : ""}</span><span>{String(revoke.course || "—").toUpperCase()} · {languageLabel(revoke.language)}</span></div><p className="ica-help">Only proceed if you intend to remove this candidate’s access. The record and any NDA audit history will be retained. Portal access will be disabled.</p></div>
         <div className="ica-dialog-footer"><span/><div className="ica-actions"><Button onClick={() => setRevoke(null)} disabled={busy}>Cancel</Button><Button variant="danger" icon="trash" onClick={confirmRevoke} disabled={busy}>{busy ? "Revoking…" : "Revoke access"}</Button></div></div>
       </Modal>}
       <style>{ADMIN_CSS}</style>
@@ -910,5 +1035,14 @@ const ADMIN_CSS = `
 .icsi-admin .ica-table td:last-child{align-self:end}.icsi-admin .ica-expiry{min-width:0}.icsi-admin .ica-row-actions{gap:2px}.icsi-admin .ica-row-actions .ica-btn{padding:6px 7px}.icsi-admin .ica-row-actions .ica-icon-btn{width:30px}
 .icsi-admin .ica-dialog-footer>.ica-help{flex:1;min-width:120px}
 }
+.icsi-admin .ica-status-pending{background:#fff0db;color:#96540e}.icsi-admin .ica-status-revoked{background:#fbe8e8;color:#a4373a}
+.icsi-admin .ica-onboard-summary{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:-6px 0 20px;padding:12px 14px;background:#fff;border:1px solid var(--ica-line);border-radius:10px}
+.icsi-admin .ica-onboard-summary>strong{margin-right:5px;font-size:13px}.icsi-admin .ica-onboard-summary .ica-count{background:#e5ebe6}
+.icsi-admin .ica-onboarding-lock{display:flex;align-items:flex-start;gap:9px;padding:13px;border:1px solid #d5e0d5;background:#f1f5ef;color:#476354;border-radius:9px;font-size:13px;margin:14px 0 6px}.icsi-admin .ica-onboarding-lock svg{flex:none}
+.icsi-admin .ica-workflow-step{padding:19px 0;border-bottom:1px solid var(--ica-line)}.icsi-admin .ica-workflow-step:last-child{border-bottom:0}.icsi-admin .ica-workflow-step .ica-help{margin-bottom:9px}
+.icsi-admin .ica-workflow-cta{margin-top:10px}.icsi-admin .ica-workflow-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:12px;color:var(--ica-muted);overflow-wrap:anywhere}
+.icsi-admin .ica-workflow-label{font-weight:600;color:#59775e!important}.icsi-admin .ica-archive{margin-top:14px;background:#f6f7f4;border:1px solid var(--ica-line);padding:17px;border-radius:9px;font-size:13px}.icsi-admin .ica-archive p,.icsi-admin .ica-archive li{margin:9px 0;line-height:1.6}
+.icsi-admin .ica-row-actions{flex-wrap:wrap}
+@media(max-width:760px){.icsi-admin .ica-table td:last-child{grid-column:1/-1}.icsi-admin .ica-row-actions{justify-content:flex-start}.icsi-admin .ica-workflow-meta{grid-template-columns:1fr}.icsi-admin .ica-onboard-summary>strong{width:100%}.icsi-admin .ica-onboard-summary .ica-btn{min-height:36px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.icsi-admin *{transition:none!important}}
 `;
