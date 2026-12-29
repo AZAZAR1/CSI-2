@@ -1,5 +1,5 @@
 // Replace pages/admin/candidates.js with this file.
-// ICSI Candidate Administration v2 — UI-only upgrade; existing portal API contracts retained.
+// ICSI Candidate Administration v2.1 — next-module suggestions; existing portal API contracts retained.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Layout from "../../components/Layout";
 import Seo from "../../components/Seo";
@@ -19,6 +19,89 @@ const DEFAULT_MODULES = [
   { slug: "module-8", title: "Module 8 - Scientific Pairing Framework" },
   { slug: "module-9", title: "Module 9 - Settling Science, Thermodynamics & Peak-Flavour Methodology" },
 ];
+// French display-title suggestions for the existing CCS template.
+// These labels are translations, not an independent catalogue of published PDFs.
+const CCS_FRENCH_TITLES = [
+  "Module 0 - Fondements scientifiques",
+  "Module 1 - Science de la combustion",
+  "Module 2 - Activité de l’eau et humidité relative",
+  "Module 3 - Cadre de la saveur optimale (Peak-Flavour)",
+  "Module 4 - Familles d’humidité relative",
+  "Module 5 - Diagnostic de la tête et du pied",
+  "Module 6 - Humidité relative de conservation et de dégustation",
+  "Module 7 - Conseil client et service professionnel",
+  "Module 8 - Cadre scientifique des accords",
+  "Module 9 - Science de la stabilisation, thermodynamique et méthodologie Peak-Flavour",
+];
+
+function numberedModule(slug) {
+  const match = String(slug || "").trim().match(/^(module-)([0-9]+)$/i);
+  if (!match) return null;
+  const number = Number(match[2]);
+  if (!Number.isSafeInteger(number) || number >= Number.MAX_SAFE_INTEGER) return null;
+  return { number, prefix: match[1], width: match[2].length };
+}
+
+function nextModuleSuggestion(form, candidates = []) {
+  const modules = Array.isArray(form.modules) ? form.modules : [];
+  const course = String(form.course || "").trim().toLowerCase();
+  const language = String(form.language || "en").trim().toLowerCase();
+  const numbered = modules.map((module) => numberedModule(module?.slug)).filter(Boolean);
+  const latest = numbered.reduce((highest, module) => !highest || module.number > highest.number ? module : highest, null);
+
+  // Course-specific suggestions are drawn only from matching course AND language records.
+  // A candidate assignment is evidence of an existing convention, not proof a PDF exists.
+  const peers = [];
+  for (const candidate of candidates) {
+    if (String(candidate.course || "").trim().toLowerCase() !== course ||
+        String(candidate.language || "en").trim().toLowerCase() !== language ||
+        !Array.isArray(candidate.modules)) continue;
+    for (const module of candidate.modules) {
+      const slug = String(module?.slug || "").trim();
+      const position = numberedModule(slug);
+      if (position) peers.push({ slug, title: String(module?.title || "").trim(), ...position });
+    }
+  }
+
+  // Continue from the highest assigned number, even when rows were reordered or removed.
+  // The established CCS template starts at module-0. For other empty courses use
+  // the lowest known number in matching records, or module-0 if none are available.
+  const firstKnown = peers.reduce((lowest, module) => Math.min(lowest, module.number), Infinity);
+  const number = latest ? latest.number + 1 :
+    modules.length ? modules.length :
+    course === "ccs" ? 0 : Number.isFinite(firstKnown) ? firstKnown : 0;
+  const expected = (latest?.prefix || "module-") + String(number).padStart(latest?.width || 1, "0");
+  const matching = peers.filter((module) => module.number === number);
+  const exactMatches = matching.filter((module) => module.slug === expected);
+  const possible = exactMatches.length ? exactMatches : matching;
+  const slugs = [...new Set(possible.map((module) => module.slug))];
+  const slug = slugs.length === 1 ? slugs[0] : expected;
+  const sameSlug = possible.filter((module) => module.slug === slug);
+  const titles = [...new Set(sameSlug.map((module) => module.title)
+    .filter((title) => title && !/^module[ -]*[0-9]+$/i.test(title)))];
+
+  if (slugs.length === 1 && titles.length === 1) {
+    return { module: { slug, title: titles[0] }, note: "Suggested from existing candidate records for the same course and language. Verify the module is published." };
+  }
+
+  // Use the original admin template only for CCS; never copy CCS titles into
+  // unrelated courses. Preserve the language of the suggested display title.
+  const template = course === "ccs" ? DEFAULT_MODULES.find((module) => numberedModule(module.slug)?.number === number) : null;
+  if (template && (language === "en" || language === "fr")) {
+    const title = language === "fr" ? CCS_FRENCH_TITLES[number] : template.title;
+    return {
+      module: { slug, title },
+      note: language === "fr"
+        ? "Suggested French display title from the CCS template. Verify it matches the published French material."
+        : "Suggested from the original CCS template. Verify the module is published.",
+    };
+  }
+
+  // Always provide the next numbered row, even without a known title.
+  return { module: { slug, title: "Module " + number },
+    note: "No consistent title found for this course and language. Confirm the module slug and enter the published title before saving." };
+}
+
 const STATUS = {
   active: { label: "Active", detail: "More than 30 days remaining" },
   expiring: { label: "Expiring soon", detail: "Within the next 30 days" },
@@ -223,7 +306,7 @@ function AccessDetails({ candidate, loginUrl, copy }) {
   </section>;
 }
 
-function CandidateEditor({ item, courses, languages, loginUrl, onSave, onClose, busy, copy }) {
+function CandidateEditor({ item, courses, languages, candidates = [], loginUrl, onSave, onClose, busy, copy }) {
   const [form, setForm] = useState(() => item ? candidateForm(item) : blankCandidate());
   const [baseline, setBaseline] = useState(() => JSON.stringify(form));
   const [saved, setSaved] = useState(() => item?.token ? candidateForm(item) : null);
@@ -231,6 +314,7 @@ function CandidateEditor({ item, courses, languages, loginUrl, onSave, onClose, 
   const [error, setError] = useState("");
   const [showToken, setShowToken] = useState(false);
   const [savedWithoutToken, setSavedWithoutToken] = useState(false);
+  const [moduleNotice, setModuleNotice] = useState("");
   const bodyRef = useRef(null);
   const previousToken = useRef(saved?.token || "");
   useEffect(() => { if (error) bodyRef.current?.scrollTo({ top: 0, behavior: "auto" }); }, [error]);
@@ -244,6 +328,17 @@ function CandidateEditor({ item, courses, languages, loginUrl, onSave, onClose, 
     setForm((previous) => ({ ...previous, [field]: value }));
     setError("");
     setMessage("");
+    if (field === "modules" || field === "course" || field === "language") setModuleNotice("");
+  }
+  function addModule() {
+    const next = nextModuleSuggestion(form, candidates);
+    setForm((previous) => ({
+      ...previous,
+      modules: [...previous.modules, nextModuleSuggestion(previous, candidates).module],
+    }));
+    setError("");
+    setMessage("");
+    setModuleNotice(next.note);
   }
   function updateModule(index, field, value) {
     update("modules", form.modules.map((module, i) => i === index ? { ...module, [field]: value } : module));
@@ -344,7 +439,8 @@ function CandidateEditor({ item, courses, languages, loginUrl, onSave, onClose, 
               </div>)}
               {!form.modules.length && <p className="ica-help">No modules configured.</p>}
             </div>
-            <Button icon="plus" onClick={() => update("modules", [...form.modules, { slug: "", title: "" }])}>Add module</Button>
+            <Button icon="plus" onClick={addModule}>Add module</Button>
+            {moduleNotice && <p className="ica-help" role="status" style={{ marginTop: 8 }}>{moduleNotice}</p>}
           </section>
           {saved?.token && <AccessDetails candidate={saved} loginUrl={loginUrl}
             copy={async (value, label) => {
@@ -640,7 +736,7 @@ export default function AdminCandidates() {
           <div className="ica-bottom"><span><Icon name="shield" size={15}/> Candidate credentials are confidential. Tokens are hidden from the directory.</span><a href="/portal/login" target="_blank" rel="noreferrer noopener">Open candidate login ↗</a></div>
         </section>}
       </div>
-      {adminKey && editor && <CandidateEditor key={editor.id} item={editor.item} courses={courses} languages={languages} loginUrl={loginUrl} busy={busy} onClose={() => setEditor(null)} onSave={saveCandidate} copy={copy}/>}
+      {adminKey && editor && <CandidateEditor key={editor.id} item={editor.item} courses={courses} languages={languages} candidates={items} loginUrl={loginUrl} busy={busy} onClose={() => setEditor(null)} onSave={saveCandidate} copy={copy}/>}
       {adminKey && revoke && <Modal compact title="Revoke candidate access?" subtitle="This removes the candidate's existing portal access through the current admin API." onClose={() => setRevoke(null)} busy={busy}>
         <div className="ica-dialog-body"><Notice error>{revokeError}</Notice><div className="ica-revoke-card"><strong>{revoke.name || "Candidate"}</strong><span>{revoke.candidateId || "—"}{revoke.email ? " · " + revoke.email : ""}</span><span>{String(revoke.course || "—").toUpperCase()} · {languageLabel(revoke.language)}</span></div><p className="ica-help">Only proceed if you intend to remove this candidate’s access. The portal will no longer show this record after a successful revocation.</p></div>
         <div className="ica-dialog-footer"><span/><div className="ica-actions"><Button onClick={() => setRevoke(null)} disabled={busy}>Cancel</Button><Button variant="danger" icon="trash" onClick={confirmRevoke} disabled={busy}>{busy ? "Revoking…" : "Revoke access"}</Button></div></div>
