@@ -15,6 +15,7 @@ export default function CandidateNda() {
   const [doc,setDoc]=useState(null),[digest,setDigest]=useState("");
   const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[agree,setAgree]=useState(false),[error,setError]=useState("");
   const [accepted,setAccepted]=useState(null),[mailState,setMailState]=useState("");
+  const [initialModuleCount,setInitialModuleCount]=useState(null);
   useEffect(()=>{
     let active=true;
     const code=window.location.hash.slice(1);
@@ -22,7 +23,7 @@ export default function CandidateNda() {
     if(!code){setError("Open the unique link in your ICSI email. / Ouvrez le lien unique de votre courriel ICSI.");setLoading(false);return;}
     ndaRequest({action:"view",code}).then(d=>{
       if(!active)return;
-      setDoc(d.document);setDigest(d.digest);setAccepted(d.acceptedAt||null);
+      setDoc(d.document);setDigest(d.digest);setAccepted(d.acceptedAt||null);setInitialModuleCount(d.initialModuleCount);
     }).catch(()=>{if(active)setError("This link is invalid or expired. Please contact ICSI. / Ce lien est invalide ou expiré. Veuillez contacter l’ICSI.");})
       .finally(()=>{if(active)setLoading(false);});
     return()=>{active=false;};
@@ -34,7 +35,7 @@ export default function CandidateNda() {
     submitRef.current=true;setBusy(true);setError("");
     try{
       const data=await ndaRequest({action:"accept",code:codeRef.current,agreed:true,digest});
-      setAccepted(data.acceptedAt);setMailState(data.accessEmailState);
+      setAccepted(data.acceptedAt);setMailState(data.accessEmailState);setInitialModuleCount(data.initialModuleCount);
       if(typeof window!=="undefined")window.scrollTo({top:0,behavior:"auto"});
     }catch{
       setError(fr?"Impossible de confirmer l’acceptation. Réessayez ou contactez l’ICSI.":"Unable to confirm acceptance. Please try again or contact ICSI.");
@@ -44,7 +45,7 @@ export default function CandidateNda() {
     <Head><title>ICSI | Confidentiality undertaking</title><meta name="robots" content="noindex,nofollow"/><meta name="referrer" content="no-referrer"/></Head>
     <div className="nda-shell">
       <header className="nda-header"><div className="nda-mark">ICSI</div><div><strong>International Cigar Sommelier Institute</strong><small>{fr?"Administration des candidats · Suisse":"Candidate administration · Switzerland"}</small></div></header>
-      {loading?<section className="nda-card"><h1>Loading / Chargement…</h1></section>:error&&!doc?<section className="nda-card"><h1>Link unavailable / Lien indisponible</h1><p role="alert">{error}</p></section>:doc&&accepted?<section className="nda-card nda-success"><span className="nda-check" aria-hidden="true">✓</span><h1>{fr?"Engagement accepté":"Undertaking accepted"}</h1><p>{fr?"Merci, ":"Thank you, "}{doc.candidateName}.</p><p>{fr?"Votre acceptation est enregistrée et votre Module 0 a été attribué.":"Your acceptance is recorded and Module 0 has been assigned."}</p><p>{fr?"Vous recevrez vos informations d’accès par courriel. Si vous ne les recevez pas, contactez l’ICSI.":"Your access details are sent separately by email. If you do not receive them, please contact ICSI."}</p>{mailState&&mailState!=="sent"&&<p className="nda-error">{fr?"L’envoi des identifiants reste à confirmer par l’ICSI.":"Access email submission is pending; ICSI can retry it."}</p>}<small>{fr?"Accepté le : ":"Accepted: "}{new Date(accepted).toLocaleString(fr?"fr-CH":"en-GB")}</small></section>:doc&&<section className="nda-card">
+      {loading?<section className="nda-card"><h1>Loading / Chargement…</h1></section>:error&&!doc?<section className="nda-card"><h1>Link unavailable / Lien indisponible</h1><p role="alert">{error}</p></section>:doc&&accepted?<section className="nda-card nda-success"><span className="nda-check" aria-hidden="true">✓</span><h1>{fr?"Engagement accepté":"Undertaking accepted"}</h1><p>{fr?"Merci, ":"Thank you, "}{doc.candidateName}.</p><p>{fr?(initialModuleCount===6?"Votre acceptation est enregistrée et les modules 0 à 5 vous ont été attribués.":initialModuleCount===1?"Votre acceptation est enregistrée et le module 0 vous a été attribué.":"Votre acceptation est enregistrée."):(initialModuleCount===6?"Your acceptance is recorded and Modules 0–5 have been assigned.":initialModuleCount===1?"Your acceptance is recorded and Module 0 has been assigned.":"Your acceptance is recorded.")}</p><p>{fr?"Vous recevrez vos informations d’accès par courriel. Si vous ne les recevez pas, contactez l’ICSI.":"Your access details are sent separately by email. If you do not receive them, please contact ICSI."}</p>{mailState&&mailState!=="sent"&&<p className="nda-error">{fr?"L’envoi des identifiants reste à confirmer par l’ICSI.":"Access email submission is pending; ICSI can retry it."}</p>}<small>{fr?"Accepté le : ":"Accepted: "}{new Date(accepted).toLocaleString(fr?"fr-CH":"en-GB")}</small></section>:doc&&<section className="nda-card">
         <div className="nda-meta"><span>{fr?"DOCUMENT À ACCEPTER":"DOCUMENT FOR ACCEPTANCE"}</span><span>{doc.language.toUpperCase()}</span></div>
         <h1>{doc.title}</h1>
         <dl className="nda-details"><div><dt>{fr?"Nom complet":"Full name"}</dt><dd>{doc.candidateName}</dd></div><div><dt>{fr?"Identifiant candidat":"Candidate ID"}</dt><dd>{doc.candidateId}</dd></div><div><dt>{fr?"Courriel":"Email"}</dt><dd>{doc.candidateEmail}</dd></div><div><dt>Version</dt><dd>{doc.version}</dd></div></dl>
