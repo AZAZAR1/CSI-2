@@ -1,5 +1,5 @@
 // Replace pages/admin/candidates.js with this file.
-// ICSI Candidate Administration v3.4 — payment, NDA, and automatic Module 0 onboarding.
+// ICSI Candidate Administration v3.4.4 — payment, NDA, and automatic initial-module onboarding.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Layout from "../../components/Layout";
 import Seo from "../../components/Seo";
@@ -443,7 +443,7 @@ function CandidateEditor({ item, courses, languages, candidates = [], loginUrl, 
               <Field label="Payment rate *" hint="Uses the configured Stripe link for this course."><select required value={rate} onChange={e=>setRate(e.target.value)}><option value="">Choose a rate</option><option value="standard">Standard rate</option><option value="discounted">Discounted rate</option></select></Field>
               <Field label="NDA language"><select value={ndaLanguage||form.language} onChange={e=>setNdaLanguage(e.target.value)}><option value="en">English (EN)</option><option value="fr">Français (FR)</option></select></Field>
             </div>
-            <div className="ica-onboarding-lock"><Icon name="shield"/> <span>Access remains locked until payment is confirmed and the candidate accepts the NDA. Module 0 and login details are then issued automatically.</span></div>
+            <div className="ica-onboarding-lock"><Icon name="shield"/> <span>Access remains locked until payment is confirmed and the candidate accepts the NDA. {String(form.course||"").trim().toLowerCase()==="ccs"?"Modules 0–5 and login details are then issued automatically.":"Module 0 and login details are then issued automatically."}</span></div>
           </section>}
           {item &&           <section className="ica-editor-section">
             <div className="ica-section-heading"><span className="ica-section-icon"><Icon name="book"/></span><div><h3>Course modules <span className="ica-count">{form.modules.length}</span></h3><p>Confirm the slugs and titles match the selected course and language.</p></div></div>
@@ -550,7 +550,7 @@ function OnboardingDialog({ candidate, busy, loading, onClose, onAction, onRefre
         {archive&&<div className="ica-archive"><strong>{archive.document.title}</strong><p className="ica-help">Accepted: {when(archive.acceptedAt)} · {archive.document.version}</p><p className="ica-help" style={{overflowWrap:"anywhere"}}>SHA-256: {archive.digest}</p><p>{archive.document.candidateName} · {archive.document.candidateEmail}</p><p>{archive.document.greeting}</p>{archive.document.intro.map((p,i)=><p key={i}>{p}</p>)}<strong>{archive.document.lead}</strong><ol>{archive.document.terms.map((term,i)=><li key={i}>{term}</li>)}</ol><p>{archive.document.closing}</p><strong>{archive.document.declarationTitle}</strong><p>{archive.document.declaration}</p><Button icon="copy" onClick={downloadArchive}>Download archived text</Button></div>}
       </section>
       <section className="ica-workflow-step">
-        <div className="ica-section-heading"><span className="ica-section-icon"><Icon name="key"/></span><div><h3>4. Course activation</h3><p>{stage==="active"?"Module 0 assigned automatically · "+when(o.activatedAt):stage==="revoked"?"Access revoked":"Locked until NDA acceptance"}</p></div></div>
+        <div className="ica-section-heading"><span className="ica-section-icon"><Icon name="key"/></span><div><h3>4. Course activation</h3><p>{stage==="active"?(o.initialModuleCount===6?"Modules 0–5":"Module 0")+" assigned automatically · "+when(o.activatedAt):stage==="revoked"?"Access revoked":"Locked until NDA acceptance · "+(o.initialModuleCount===6?"Modules 0–5":"Module 0")}</p></div></div>
         {o.accessEmail&&<p className="ica-help">Access email: {emailLabel(o.accessEmail)}{o.accessEmail.sentAt?" · "+when(o.accessEmail.sentAt):""}</p>}
         {stage==="active"&&<Button icon="mail" className="ica-workflow-cta" disabled={locked} onClick={()=>action("retry_access",resendPrompt)}>{o.accessEmail?.state==="sent"?"Resend access email":"Retry access email"}</Button>}
       </section>
