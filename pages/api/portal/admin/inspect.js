@@ -23,12 +23,13 @@ export default async function handler(req, res) {
         name: c.name || "",
         email: c.email || "",
         course: c.course || "",
+        language: String(c.language || "en").trim().toLowerCase(),
         expiresAt: c.expiresAt || "",
         modules: Array.isArray(c.modules) ? c.modules : [],
         modulesCount: Array.isArray(c.modules) ? c.modules.length : 0,
         expired: !!c.expiresAt
-        ? Date.now() > new Date(c.expiresAt).getTime()
-        : true,
+          ? Date.now() > new Date(c.expiresAt).getTime()
+          : true,
       };
     });
 
